@@ -878,7 +878,7 @@
         }
 
         /* =====================================================================
-           3 СТИЛЯ ОФОРМЛЕНИЯ ФОТО (ВСЕГДА 100% КАДРА ВИДНО ЦЕЛИКОМ)
+           ЕДИНЫЙ СТИЛЬ ОФОРМЛЕНИЯ ФОТО (100% КАДРА В РАМКЕ + ПОДПИСЬ СНИЗУ)
            ===================================================================== */
         .photo-page-wrap {
             width: 100%;
@@ -886,48 +886,52 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            gap: 12px;
+            justify-content: space-between;
+            gap: 10px;
+            overflow: hidden;
         }
 
         .photo-stage-slot {
-            flex: 1;
+            flex: 1 1 0;
             min-height: 0;
             width: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 6px 4px;
+            padding: 12px 8px 4px;
+            overflow: visible;
         }
 
-        /* Стиль 1: Полароид со скотчем (плотно облегает реальные пропорции фото) */
+        /* Белая полароидная рамка со скотчем (плотно облегает любые пропорции фото) */
         .frame-polaroid {
             position: relative;
             display: inline-flex;
-            flex-direction: column;
             align-items: center;
-            max-width: 100%;
+            justify-content: center;
+            max-width: 94%;
             max-height: 100%;
+            min-height: 0;
             background: #f8f6f0;
             padding: 10px 10px 14px;
             border-radius: 5px;
             box-shadow: 0 14px 32px rgba(0, 0, 0, 0.58);
             cursor: zoom-in;
-            transition: transform 0.3s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
         .frame-polaroid:hover {
-            transform: rotate(0deg) scale(1.015) !important;
+            transform: rotate(0deg) scale(1.02) !important;
+            box-shadow: 0 18px 38px rgba(0, 0, 0, 0.72), 0 0 22px rgba(245, 208, 122, 0.2);
         }
 
         .frame-polaroid .tape {
             position: absolute;
             top: -10px;
             left: 50%;
-            transform: translateX(-50%) rotate(-2.5deg);
+            transform: translateX(-50%) rotate(-2deg);
             width: 74px;
             height: 20px;
-            background: rgba(245, 208, 122, 0.68);
+            background: rgba(245, 208, 122, 0.72);
             border-left: 1px dashed rgba(0, 0, 0, 0.18);
             border-right: 1px dashed rgba(0, 0, 0, 0.18);
             z-index: 4;
@@ -939,108 +943,43 @@
             width: auto;
             height: auto;
             max-width: 100%;
-            max-height: calc(100% - 4px);
+            max-height: min(400px, 52vh);
             object-fit: contain;
             border-radius: 2px;
         }
 
-        /* Стиль 2: Глянцевая журнальная рамка */
-        .frame-glossy {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            max-width: 100%;
-            max-height: 100%;
-            padding: 6px;
-            border-radius: 14px;
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.03));
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.62);
-            cursor: zoom-in;
-        }
-
-        .frame-glossy img {
-            display: block;
-            width: auto;
-            height: auto;
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-            border-radius: 9px;
-        }
-
-        /* Стиль 3: Открытка со штампом */
-        .frame-postcard {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            max-width: 100%;
-            max-height: 100%;
-            padding: 10px;
-            border-radius: 8px;
-            background: #1b2238;
-            border: 1.5px dashed rgba(245, 208, 122, 0.42);
-            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.6);
-            cursor: zoom-in;
-        }
-
-        .frame-postcard::after {
-            content: '✈ MEMORIES';
-            position: absolute;
-            top: -10px;
-            right: 12px;
-            padding: 2px 8px;
-            border-radius: 4px;
-            background: #131829;
-            border: 1px solid rgba(245, 208, 122, 0.45);
-            color: var(--gold);
-            font-size: 9px;
-            font-weight: 700;
-            letter-spacing: 0.14em;
-            pointer-events: none;
-        }
-
-        .frame-postcard img {
-            display: block;
-            width: auto;
-            height: auto;
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-            border-radius: 4px;
+        @media (max-width: 900px) {
+            .frame-polaroid {
+                padding: 8px 8px 12px;
+                max-width: 96%;
+            }
+            .frame-polaroid img {
+                max-height: 50dvh;
+            }
         }
 
         /* Подпись под фото */
         .photo-caption-box {
             flex-shrink: 0;
             width: 100%;
-            max-width: 460px;
+            max-width: 440px;
             text-align: center;
             padding: 9px 14px;
             border-radius: 12px;
             background: rgba(255, 255, 255, 0.045);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            color: #e6ecfa;
-            font-size: 13.5px;
-            line-height: 1.45;
-        }
-
-        .photo-caption-box.hand {
+            border: 1px solid rgba(245, 208, 122, 0.22);
+            color: #fff6e0;
             font-family: 'Caveat', cursive;
             font-size: 1.32rem;
             line-height: 1.25;
-            color: #fff6e0;
-            border-color: rgba(245, 208, 122, 0.22);
         }
 
         .tap-zoom-hint {
             display: block;
-            margin-top: 3px;
+            margin-top: 4px;
             font-family: 'Inter', sans-serif;
             font-size: 10px;
-            color: rgba(154, 167, 199, 0.65);
+            color: rgba(154, 167, 199, 0.68);
             letter-spacing: 0.04em;
         }
 
@@ -1810,19 +1749,17 @@
         // =====================================================================
         function buildPages(trip) {
             const pages = [];
-            const styles = ['polaroid', 'glossy', 'postcard'];
-            const angles = ['-1.6deg', '1.4deg', '-1.1deg', '1.7deg'];
+            const angles = ['-1.4deg', '1.2deg', '-1deg', '1.5deg'];
 
             // Страница 1: Титульная
             pages.push({ type: 'title', trip });
 
-            // По 1 крупному фото на страницу с чередованием стилей рамки
+            // По 1 фото на страницу в единой белой полароидной рамке со скотчем
             trip.photos.forEach((photo, idx) => {
                 pages.push({
                     type: 'photo',
                     photo,
                     photoIdx: idx,
-                    style: styles[idx % styles.length],
                     angle: angles[idx % angles.length]
                 });
             });
@@ -1910,36 +1847,16 @@
                     </div>
                 `;
 
-                let frameHTML = '';
-                let captionClass = 'photo-caption-box';
-
-                if (page.style === 'polaroid') {
-                    frameHTML = `
-                        <div class="frame-polaroid" style="transform: rotate(${page.angle});"
-                             onclick="event.stopPropagation(); openLightbox(${page.photoIdx});">
-                            <div class="tape"></div>
-                            ${imgHTML}
-                        </div>
-                    `;
-                    captionClass = 'photo-caption-box hand';
-                } else if (page.style === 'postcard') {
-                    frameHTML = `
-                        <div class="frame-postcard" onclick="event.stopPropagation(); openLightbox(${page.photoIdx});">
-                            ${imgHTML}
-                        </div>
-                    `;
-                } else {
-                    frameHTML = `
-                        <div class="frame-glossy" onclick="event.stopPropagation(); openLightbox(${page.photoIdx});">
-                            ${imgHTML}
-                        </div>
-                    `;
-                }
-
                 body = `
                     <div class="photo-page-wrap">
-                        <div class="photo-stage-slot">${frameHTML}</div>
-                        <div class="${captionClass}">
+                        <div class="photo-stage-slot">
+                            <div class="frame-polaroid" style="transform: rotate(${page.angle});"
+                                 onclick="event.stopPropagation(); openLightbox(${page.photoIdx});">
+                                <div class="tape"></div>
+                                ${imgHTML}
+                            </div>
+                        </div>
+                        <div class="photo-caption-box">
                             ${page.photo.caption}
                             <span class="tap-zoom-hint">Нажмите на фото для увеличения</span>
                         </div>
