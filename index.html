@@ -213,6 +213,21 @@
             pointer-events: none;
         }
 
+        #atmosphereCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 26;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        #atmosphereCanvas.visible {
+            opacity: 1;
+        }
+
         .aurora-layer {
             position: fixed;
             inset: 0;
@@ -2702,6 +2717,7 @@
     <!-- ===================================================================== -->
     <div id="readerView">
         <div class="cinema-vignette" id="cinemaVignette"></div>
+        <canvas id="atmosphereCanvas" aria-hidden="true"></canvas>
         <header class="reader-topbar">
             <div class="reader-topbar-inner">
                 <div class="reader-left">
@@ -3066,9 +3082,194 @@
 
         function setAtmosphereTheme(theme) {
             activeAtmosphere = theme || null;
+            const canvas = document.getElementById('atmosphereCanvas');
+            if (canvas) {
+                canvas.classList.toggle('visible', Boolean(activeAtmosphere));
+            }
             if (typeof resetAtmosphereParticles === 'function') {
                 resetAtmosphereParticles();
             }
+        }
+
+        function initAtmosphere() {
+            const canvas = document.getElementById('atmosphereCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width = 0;
+            let height = 0;
+            let particles = [];
+
+            const createParticle = (randomY = true) => {
+                if (activeAtmosphere === 'spb') {
+                    // Мягкие сияющие снежинки
+                    return {
+                        x: Math.random() * width,
+                        y: randomY ? Math.random() * height : -16,
+                        r: Math.random() * 3.2 + 1.4,
+                        vx: (Math.random() - 0.5) * 0.55,
+                        vy: Math.random() * 1.1 + 0.45,
+                        phase: Math.random() * Math.PI * 2,
+                        alpha: Math.random() * 0.5 + 0.3,
+                        crystal: Math.random() > 0.65
+                    };
+                }
+                if (activeAtmosphere === 'sukko') {
+                    // Тёплые золотые искры заката
+                    return {
+                        x: Math.random() * width,
+                        y: randomY ? Math.random() * height : height + 16,
+                        r: Math.random() * 2.8 + 1.2,
+                        vx: (Math.random() - 0.5) * 0.6,
+                        vy: -(Math.random() * 0.85 + 0.35),
+                        phase: Math.random() * Math.PI * 2,
+                        alpha: Math.random() * 0.55 + 0.3,
+                        color: Math.random() > 0.4 ? '#fb923c' : '#fde68a'
+                    };
+                }
+                if (activeAtmosphere === 'volna') {
+                    // Бирюзовые блики и лёгкие пузырьки воды
+                    return {
+                        x: Math.random() * width,
+                        y: randomY ? Math.random() * height : height + 20,
+                        r: Math.random() * 5.2 + 2.2,
+                        vx: (Math.random() - 0.5) * 0.45,
+                        vy: -(Math.random() * 0.7 + 0.25),
+                        phase: Math.random() * Math.PI * 2,
+                        alpha: Math.random() * 0.42 + 0.22,
+                        color: Math.random() > 0.45 ? '#2dd4bf' : '#7dd3fc'
+                    };
+                }
+                if (activeAtmosphere === 'all') {
+                    // Мерцающая звёздная пыль и искорки
+                    return {
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        r: Math.random() * 2.6 + 1.1,
+                        vx: (Math.random() - 0.5) * 0.42,
+                        vy: (Math.random() - 0.5) * 0.42,
+                        phase: Math.random() * Math.PI * 2,
+                        alpha: Math.random() * 0.55 + 0.28,
+                        color: Math.random() > 0.5 ? '#e879f9' : '#f5d07a'
+                    };
+                }
+                return null;
+            };
+
+            resetAtmosphereParticles = () => {
+                if (!activeAtmosphere || !width || !height) {
+                    particles = [];
+                    ctx.clearRect(0, 0, width, height);
+                    return;
+                }
+                const count = Math.min(72, Math.max(32, Math.floor((width * height) / 20000)));
+                particles = Array.from({ length: count }, () => createParticle(true)).filter(Boolean);
+            };
+
+            const resize = () => {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                canvas.style.width = width + 'px';
+                canvas.style.height = height + 'px';
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                resetAtmosphereParticles();
+            };
+
+            const drawSparkle = (x, y, r, color, alpha) => {
+                ctx.save();
+                ctx.globalAlpha = alpha;
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.moveTo(x, y - r * 2.2);
+                ctx.quadraticCurveTo(x, y, x + r * 2.2, y);
+                ctx.quadraticCurveTo(x, y, x, y + r * 2.2);
+                ctx.quadraticCurveTo(x, y, x - r * 2.2, y);
+                ctx.quadraticCurveTo(x, y, x, y - r * 2.2);
+                ctx.fill();
+                ctx.restore();
+            };
+
+            const draw = () => {
+                if (activeAtmosphere && particles.length > 0) {
+                    ctx.clearRect(0, 0, width, height);
+                    for (let i = 0; i < particles.length; i++) {
+                        const p = particles[i];
+                        p.phase += 0.025;
+                        p.x += p.vx + Math.sin(p.phase) * 0.45;
+                        p.y += p.vy;
+
+                        if (activeAtmosphere === 'spb') {
+                            ctx.save();
+                            ctx.globalAlpha = p.alpha;
+                            const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.2);
+                            grad.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+                            grad.addColorStop(0.45, 'rgba(186, 230, 253, 0.55)');
+                            grad.addColorStop(1, 'rgba(186, 230, 253, 0)');
+                            ctx.fillStyle = grad;
+                            ctx.beginPath();
+                            ctx.arc(p.x, p.y, p.r * 2.2, 0, Math.PI * 2);
+                            ctx.fill();
+                            if (p.crystal) {
+                                ctx.strokeStyle = 'rgba(255, 255, 255, 0.7)';
+                                ctx.lineWidth = 0.8;
+                                ctx.beginPath();
+                                ctx.moveTo(p.x - p.r, p.y);
+                                ctx.lineTo(p.x + p.r, p.y);
+                                ctx.moveTo(p.x, p.y - p.r);
+                                ctx.lineTo(p.x, p.y + p.r);
+                                ctx.stroke();
+                            }
+                            ctx.restore();
+                            if (p.y > height + 16) Object.assign(p, createParticle(false));
+                            if (p.x < -16) p.x = width + 16;
+                            if (p.x > width + 16) p.x = -16;
+                        } else if (activeAtmosphere === 'sukko') {
+                            const pulse = 0.55 + 0.45 * Math.sin(p.phase * 1.8);
+                            ctx.save();
+                            ctx.globalAlpha = p.alpha * pulse;
+                            const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.8);
+                            grad.addColorStop(0, '#fff7ed');
+                            grad.addColorStop(0.35, p.color);
+                            grad.addColorStop(1, 'rgba(251, 146, 60, 0)');
+                            ctx.fillStyle = grad;
+                            ctx.beginPath();
+                            ctx.arc(p.x, p.y, p.r * 2.8, 0, Math.PI * 2);
+                            ctx.fill();
+                            ctx.restore();
+                            if (p.y < -16) Object.assign(p, createParticle(false));
+                        } else if (activeAtmosphere === 'volna') {
+                            ctx.save();
+                            ctx.globalAlpha = p.alpha;
+                            ctx.strokeStyle = p.color;
+                            ctx.lineWidth = 1.25;
+                            ctx.beginPath();
+                            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                            ctx.stroke();
+                            // Маленький блик внутри пузырька
+                            ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+                            ctx.beginPath();
+                            ctx.arc(p.x - p.r * 0.32, p.y - p.r * 0.32, p.r * 0.24, 0, Math.PI * 2);
+                            ctx.fill();
+                            ctx.restore();
+                            if (p.y < -20) Object.assign(p, createParticle(false));
+                        } else if (activeAtmosphere === 'all') {
+                            const twinkle = 0.35 + 0.65 * Math.abs(Math.sin(p.phase));
+                            drawSparkle(p.x, p.y, p.r, p.color, p.alpha * twinkle);
+                            if (p.x < -14) p.x = width + 14;
+                            if (p.x > width + 14) p.x = -14;
+                            if (p.y < -14) p.y = height + 14;
+                            if (p.y > height + 14) p.y = -14;
+                        }
+                    }
+                }
+                requestAnimationFrame(draw);
+            };
+
+            resize();
+            window.addEventListener('resize', resize);
+            draw();
         }
 
         function initStarfield() {
@@ -3079,71 +3280,6 @@
             let height = 0;
             let stars = [];
             let shootingStars = [];
-            let atmosParticles = [];
-
-            const createAtmosParticle = (randomY = true) => {
-                if (activeAtmosphere === 'spb') {
-                    // Мягкие снежинки
-                    return {
-                        x: Math.random() * width,
-                        y: randomY ? Math.random() * height : -12,
-                        r: Math.random() * 2.4 + 1.0,
-                        vx: (Math.random() - 0.5) * 0.45,
-                        vy: Math.random() * 0.85 + 0.35,
-                        phase: Math.random() * Math.PI * 2,
-                        alpha: Math.random() * 0.5 + 0.25
-                    };
-                }
-                if (activeAtmosphere === 'sukko') {
-                    // Тёплые золотые искорки заката, плавно плывущие вверх
-                    return {
-                        x: Math.random() * width,
-                        y: randomY ? Math.random() * height : height + 12,
-                        r: Math.random() * 2.2 + 0.9,
-                        vx: (Math.random() - 0.5) * 0.5,
-                        vy: -(Math.random() * 0.65 + 0.25),
-                        phase: Math.random() * Math.PI * 2,
-                        alpha: Math.random() * 0.55 + 0.25,
-                        color: Math.random() > 0.4 ? '#fb923c' : '#fde68a'
-                    };
-                }
-                if (activeAtmosphere === 'volna') {
-                    // Мягкие бирюзовые блики и пузырьки воды
-                    return {
-                        x: Math.random() * width,
-                        y: randomY ? Math.random() * height : height + 16,
-                        r: Math.random() * 3.4 + 1.4,
-                        vx: (Math.random() - 0.5) * 0.4,
-                        vy: -(Math.random() * 0.5 + 0.2),
-                        phase: Math.random() * Math.PI * 2,
-                        alpha: Math.random() * 0.38 + 0.16,
-                        color: Math.random() > 0.45 ? '#2dd4bf' : '#7dd3fc'
-                    };
-                }
-                if (activeAtmosphere === 'all') {
-                    // Лёгкая мерцающая звёздная пыль
-                    return {
-                        x: Math.random() * width,
-                        y: Math.random() * height,
-                        r: Math.random() * 2.0 + 0.8,
-                        vx: (Math.random() - 0.5) * 0.35,
-                        vy: (Math.random() - 0.5) * 0.35,
-                        phase: Math.random() * Math.PI * 2,
-                        alpha: Math.random() * 0.5 + 0.2,
-                        color: Math.random() > 0.5 ? '#e879f9' : '#f5d07a'
-                    };
-                }
-                return null;
-            };
-
-            resetAtmosphereParticles = () => {
-                if (!activeAtmosphere || !width || !height) {
-                    atmosParticles = [];
-                    return;
-                }
-                const count = Math.min(55, Math.max(24, Math.floor((width * height) / 28000)));
-                atmosParticles = Array.from({ length: count }, () => createAtmosParticle(true)).filter(Boolean);
-            };
 
             const resize = () => {
                 const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -3165,7 +3301,6 @@
                     speed: Math.random() * 0.015 + 0.005,
                     tint: Math.random() > 0.78 ? '#f5d07a' : (Math.random() > 0.5 ? '#bae6fd' : '#ffffff')
                 }));
-                resetAtmosphereParticles();
             };
 
             const spawnShootingStar = () => {
@@ -3192,52 +3327,6 @@
                     ctx.fillStyle = s.tint;
                     ctx.globalAlpha = a;
                     ctx.fill();
-                }
-
-                // Атмосферные частицы текущей главы
-                if (activeAtmosphere && atmosParticles.length > 0) {
-                    for (let i = 0; i < atmosParticles.length; i++) {
-                        const p = atmosParticles[i];
-                        p.phase += 0.02;
-                        p.x += p.vx + Math.sin(p.phase) * 0.28;
-                        p.y += p.vy;
-
-                        if (activeAtmosphere === 'spb') {
-                            ctx.beginPath();
-                            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                            ctx.fillStyle = '#e0f2fe';
-                            ctx.globalAlpha = p.alpha;
-                            ctx.fill();
-                            if (p.y > height + 12) Object.assign(p, createAtmosParticle(false));
-                        } else if (activeAtmosphere === 'sukko') {
-                            const pulse = 0.65 + 0.35 * Math.sin(p.phase * 1.6);
-                            ctx.beginPath();
-                            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                            ctx.fillStyle = p.color;
-                            ctx.globalAlpha = p.alpha * pulse;
-                            ctx.fill();
-                            if (p.y < -12) Object.assign(p, createAtmosParticle(false));
-                        } else if (activeAtmosphere === 'volna') {
-                            ctx.beginPath();
-                            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                            ctx.strokeStyle = p.color;
-                            ctx.lineWidth = 1;
-                            ctx.globalAlpha = p.alpha;
-                            ctx.stroke();
-                            if (p.y < -16) Object.assign(p, createAtmosParticle(false));
-                        } else if (activeAtmosphere === 'all') {
-                            const twinkle = 0.4 + 0.6 * Math.abs(Math.sin(p.phase));
-                            ctx.beginPath();
-                            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                            ctx.fillStyle = p.color;
-                            ctx.globalAlpha = p.alpha * twinkle;
-                            ctx.fill();
-                            if (p.x < -10) p.x = width + 10;
-                            if (p.x > width + 10) p.x = -10;
-                            if (p.y < -10) p.y = height + 10;
-                            if (p.y > height + 10) p.y = -10;
-                        }
-                    }
                 }
 
                 spawnShootingStar();
@@ -5140,6 +5229,7 @@
         window.onload = function () {
             loadFavorites();
             initStarfield();
+            initAtmosphere();
             updateTogetherCounter();
             renderShelf();
             initTravelMap();
