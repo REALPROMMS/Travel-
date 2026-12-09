@@ -362,6 +362,72 @@
             line-height: 1.6;
         }
 
+        /* Быстрые действия под заголовком (Случайное воспоминание + Избранное) */
+        .hero-actions {
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn-hero-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 18px;
+            min-height: 42px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.065);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #f3f6ff;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: all 0.24s ease;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        .btn-hero-action:hover {
+            transform: translateY(-2px);
+            background: rgba(245, 208, 122, 0.16);
+            border-color: rgba(245, 208, 122, 0.5);
+            color: var(--gold);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 20px rgba(245, 208, 122, 0.16);
+        }
+
+        .btn-hero-fav {
+            border-color: rgba(244, 114, 182, 0.34);
+            background: rgba(244, 114, 182, 0.09);
+            color: #fbcfe8;
+        }
+
+        .btn-hero-fav:hover {
+            background: rgba(244, 114, 182, 0.2);
+            border-color: rgba(244, 114, 182, 0.65);
+            color: #ffffff;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 22px rgba(244, 114, 182, 0.25);
+        }
+
+        .fav-count-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 22px;
+            height: 22px;
+            padding: 0 6px;
+            border-radius: 999px;
+            background: rgba(244, 114, 182, 0.28);
+            border: 1px solid rgba(244, 114, 182, 0.5);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
         /* =====================================================================
            ИНТЕРАКТИВНАЯ КАРТА ПУТЕШЕСТВИЙ (КОСМИЧЕСКИЙ СТИЛЬ)
            ===================================================================== */
@@ -1204,71 +1270,35 @@
             color: var(--text-muted);
         }
 
-        /* Аудиоплеер */
-        .audio-panel {
-            display: flex;
+        /* Кнопка «Поделиться ссылкой» в шапке книги */
+        .btn-share {
+            display: inline-flex;
             align-items: center;
-            gap: 8px;
-            padding: 5px 10px;
+            justify-content: center;
+            gap: 5px;
+            padding: 6px 10px;
+            min-height: 36px;
             border-radius: 12px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(192, 132, 252, 0.12);
+            border: 1px solid rgba(192, 132, 252, 0.34);
+            color: #e9d5ff;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            white-space: nowrap;
             flex-shrink: 0;
         }
 
-        .audio-btn {
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            border: none;
-            background: rgba(245, 208, 122, 0.15);
-            color: var(--gold);
-            font-size: 15px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .btn-share:hover {
+            background: rgba(192, 132, 252, 0.24);
+            border-color: rgba(192, 132, 252, 0.65);
+            color: #ffffff;
         }
 
-        .eq-bars {
-            display: flex;
-            align-items: flex-end;
-            gap: 2px;
-            height: 14px;
-            width: 14px;
-        }
-
-        .eq-bar {
-            width: 3px;
-            background: var(--gold);
-            border-radius: 2px;
-            animation: eqAnim 0.85s ease-in-out infinite alternate;
-        }
-
-        .eq-bar:nth-child(2) { animation-delay: 0.2s; }
-        .eq-bar:nth-child(3) { animation-delay: 0.45s; }
-        .eq-bars.paused .eq-bar { animation: none; height: 4px; opacity: 0.35; }
-
-        @keyframes eqAnim {
-            0% { height: 4px; }
-            100% { height: 14px; }
-        }
-
-        .volume-slider {
-            width: 68px;
-            accent-color: var(--gold);
-            cursor: pointer;
-        }
-
-        .audio-status {
-            font-size: 11.5px;
-            color: var(--gold);
-            white-space: nowrap;
-        }
-
-        @media (max-width: 760px) {
-            .audio-status, .volume-slider { display: none; }
-            .reader-title-group span { display: none; }
+        @media (max-width: 1020px) {
+            .btn-share-label { display: none; }
+            .btn-share { padding: 6px 9px; }
         }
 
         /* Уведомление */
@@ -1622,6 +1652,48 @@
             border-radius: 2px;
         }
 
+        /* Кнопка сердечка «В избранное» на полароиде */
+        .fav-heart-btn {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 6;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            background: rgba(10, 14, 28, 0.56);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .fav-heart-btn:hover {
+            transform: scale(1.12);
+            background: rgba(10, 14, 28, 0.78);
+            border-color: rgba(244, 114, 182, 0.65);
+        }
+
+        .fav-heart-btn.liked {
+            background: rgba(244, 63, 94, 0.88);
+            border-color: rgba(255, 228, 230, 0.7);
+            color: #ffffff;
+            box-shadow: 0 0 18px rgba(244, 63, 94, 0.65);
+            animation: heartPop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes heartPop {
+            0% { transform: scale(0.8); }
+            55% { transform: scale(1.24); }
+            100% { transform: scale(1); }
+        }
+
         @media (max-width: 900px) {
             .frame-polaroid {
                 padding: 8px 8px 12px;
@@ -1830,6 +1902,44 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .lb-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .lb-top-actions {
+            pointer-events: auto;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lb-action-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            font-size: 17px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .lb-action-btn:hover {
+            background: rgba(245, 208, 122, 0.24);
+            border-color: rgba(245, 208, 122, 0.55);
+        }
+
+        .lb-action-btn.liked {
+            background: rgba(244, 63, 94, 0.88);
+            border-color: rgba(255, 228, 230, 0.75);
+            box-shadow: 0 0 18px rgba(244, 63, 94, 0.55);
         }
 
         .lb-stage {
@@ -2251,6 +2361,139 @@
             justify-content: center;
             flex-shrink: 0;
         }
+
+        /* =====================================================================
+           МОДАЛЬНЫЕ ОКНА: СЛУЧАЙНОЕ ВОСПОМИНАНИЕ И ИЗБРАННОЕ
+           ===================================================================== */
+        #randomModal, #favoritesModal {
+            position: fixed;
+            inset: 0;
+            z-index: 98;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: calc(18px + var(--safe-top)) calc(14px + var(--safe-right)) calc(18px + var(--safe-bottom)) calc(14px + var(--safe-left));
+            background: rgba(4, 6, 16, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        #randomModal.active, #favoritesModal.active {
+            display: flex;
+            animation: lbFade 0.22s ease;
+        }
+
+        .random-dialog {
+            width: 100%;
+            max-width: 520px;
+            max-height: 92dvh;
+            display: flex;
+            flex-direction: column;
+            border-radius: 26px;
+            background: linear-gradient(160deg, rgba(16, 23, 43, 0.97) 0%, rgba(9, 13, 27, 0.99) 100%);
+            border: 1px solid rgba(245, 208, 122, 0.32);
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85), 0 0 42px rgba(168, 85, 247, 0.18);
+            overflow: hidden;
+        }
+
+        .random-body {
+            padding: 18px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            overflow-y: auto;
+        }
+
+        .random-album-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(245, 208, 122, 0.12);
+            border: 1px solid rgba(245, 208, 122, 0.34);
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .random-polaroid {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 100%;
+            background: #f8f6f0;
+            padding: 10px 10px 14px;
+            border-radius: 6px;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+            transform: rotate(-1deg);
+            transition: transform 0.3s ease;
+        }
+
+        .random-polaroid img {
+            display: block;
+            max-width: 100%;
+            max-height: 44dvh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 2px;
+        }
+
+        .random-caption {
+            text-align: center;
+            font-family: 'Caveat', cursive;
+            font-size: 1.42rem;
+            line-height: 1.25;
+            color: #fff6e0;
+            max-width: 440px;
+        }
+
+        .random-actions {
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 2px;
+        }
+
+        .fav-empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 46px 20px;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .fav-remove-btn {
+            position: absolute;
+            top: 7px;
+            right: 7px;
+            z-index: 4;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            background: rgba(244, 63, 94, 0.85);
+            color: #ffffff;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease;
+        }
+
+        .fav-remove-btn:hover {
+            transform: scale(1.12);
+        }
     </style>
 </head>
 <body>
@@ -2276,10 +2519,21 @@
             <p class="hero-subtitle">
                 Четыре живые главы нашей истории. Выберите журнал на полке, чтобы открыть альбом, рассмотреть каждый кадр целиком и окунуться в атмосферу поездки под музыку.
             </p>
+            <div class="hero-actions">
+                <button id="randomMemoryBtn" class="btn-hero-action" type="button">
+                    <span>🎲</span>
+                    <span>Случайное воспоминание</span>
+                </button>
+                <button id="favoritesOpenBtn" class="btn-hero-action btn-hero-fav" type="button">
+                    <span>❤️</span>
+                    <span>Избранное</span>
+                    <span class="fav-count-pill" id="favCountBadge">0</span>
+                </button>
+            </div>
         </header>
 
         <!-- Неоновая плашка-счётчик дней вместе (сразу под заголовком) -->
-        <section class="together-banner" aria-label="Сколько дней мы вместе">
+        <section class="together-banner" aria-label="Сколько дней мы вместе" hidden>
             <div class="together-inner">
                 <div class="together-left">
                     <div class="together-heart" aria-hidden="true">💖</div>
@@ -2464,6 +2718,11 @@
                         <span class="btn-toc-label">Оглавление</span>
                     </button>
 
+                    <button id="sharePageBtn" class="btn-share" title="Скопировать прямую ссылку на эту страницу">
+                        <span>🔗</span>
+                        <span class="btn-share-label">Ссылка</span>
+                    </button>
+
                     <div class="cinema-controls" title="Режим автопросмотра (Пробел)">
                         <button id="cinemaToggleBtn" class="btn-cinema">
                             <span id="cinemaBtnIcon">🎬</span>
@@ -2559,7 +2818,11 @@
     <div id="lightbox">
         <div class="lb-topbar">
             <span class="lb-counter" id="lbCounter">1 / 19</span>
-            <button class="lb-close" id="lbCloseBtn" title="Закрыть (Esc)">✕</button>
+            <div class="lb-top-actions">
+                <button class="lb-action-btn" id="lbFavBtn" title="Добавить в избранное">🤍</button>
+                <button class="lb-action-btn" id="lbShareBtn" title="Скопировать ссылку на это фото">🔗</button>
+                <button class="lb-close" id="lbCloseBtn" title="Закрыть (Esc)">✕</button>
+            </div>
         </div>
         <button class="lb-nav-btn" id="lbPrevBtn" title="Предыдущее фото">‹</button>
         <div class="lb-stage" id="lbTouchArea">
@@ -2567,6 +2830,49 @@
         </div>
         <button class="lb-nav-btn" id="lbNextBtn" title="Следующее фото">›</button>
         <div id="lbCaption"></div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- СЛУЧАЙНОЕ ВОСПОМИНАНИЕ (ПОЛАРОИДНАЯ КАРТОЧКА)                         -->
+    <!-- ===================================================================== -->
+    <div id="randomModal" role="dialog" aria-modal="true" aria-labelledby="randomModalTitle">
+        <div class="random-dialog">
+            <div class="toc-header">
+                <div class="toc-header-info">
+                    <h3 id="randomModalTitle">🎲 Случайное воспоминание</h3>
+                    <span>Один из 78 тёплых кадров нашей истории</span>
+                </div>
+                <button class="lb-close" id="randomCloseBtn" title="Закрыть (Esc)">✕</button>
+            </div>
+            <div class="random-body">
+                <div class="random-album-badge" id="randomAlbumBadge">✦ Альбом</div>
+                <div class="random-polaroid">
+                    <button type="button" class="fav-heart-btn" id="randomFavBtn" title="В избранное">🤍</button>
+                    <img id="randomPhotoImg" src="" alt="Случайное фото">
+                </div>
+                <div class="random-caption" id="randomPhotoCaption"></div>
+                <div class="random-actions">
+                    <button type="button" class="btn-glass" id="randomAnotherBtn">🎲 Ещё одно</button>
+                    <button type="button" class="btn-gold" id="randomOpenJournalBtn">📖 Открыть в журнале →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ГАЛЕРЕЯ «ИЗБРАННОЕ» (ЛЮБИМЫЕ КАДРЫ)                                   -->
+    <!-- ===================================================================== -->
+    <div id="favoritesModal" role="dialog" aria-modal="true" aria-labelledby="favModalTitle">
+        <div class="toc-panel">
+            <div class="toc-header">
+                <div class="toc-header-info">
+                    <h3 id="favModalTitle">❤️ Наши любимые кадры</h3>
+                    <span id="favModalSubtitle">Сохраняется на этом устройстве</span>
+                </div>
+                <button class="lb-close" id="favCloseBtn" title="Закрыть (Esc)">✕</button>
+            </div>
+            <div class="toc-grid" id="favoritesGrid"></div>
+        </div>
     </div>
 
     <!-- ===================================================================== -->
@@ -2753,649 +3059,18 @@
         ];
 
         // =====================================================================
-        // 2. МУЗЫКАЛЬНЫЙ ДВИЖОК (MP3 + SMART AMBIENT FALLBACK + ШЕЛЕСТ СТРАНИЦ)
+        // 3. ЗВЁЗДНОЕ НЕБО + ЖИВАЯ АТМОСФЕРА ДЛЯ КАЖДОЙ ГЛАВЫ НА CANVAS
         // =====================================================================
-        class JournalAudioEngine {
-            constructor() {
-                this.ctx = null;
-                this.masterGain = null;
-                this.htmlAudio = null;
-                this.fadeTimer = null;
-                this.synthTimer = null;
-                this.subTimers = [];
-                this.oceanNodes = null;
-                this.currentTrip = null;
-                this.isPlaying = false;
-                this.isMuted = false;
-                this.sfxEnabled = true;
-                this.volume = 0.55;
-                this.chordIdx = 0;
-                this.customFlipSrc = null;
-                this.customFlipAudioData = null;
-                this.customFlipBuffer = null;
-                this.preloadCustomFlipSound();
-            }
+        let activeAtmosphere = null; // null | 'spb' | 'sukko' | 'volna' | 'all'
+        let resetAtmosphereParticles = null;
 
-            /**
-             * Ищет пользовательский файл шелеста (audio/page-flip.mp3, page-flip.mp3
-             * или audio/перелистывание-страницы-в-книге-34003.mp3).
-             * Использует HTML5 Audio (работает даже локально с диска) + Web Audio API на сервере.
-             */
-            preloadCustomFlipSound() {
-                const candidates = [
-                    'audio/page-flip.mp3',
-                    'page-flip.mp3',
-                    'audio/перелистывание-страницы-в-книге-34003.mp3'
-                ];
-
-                // Способ 1: предзагрузка через HTML5 Audio (работает и на GitHub Pages, и локально через file://)
-                const tryHtmlAudio = (idx) => {
-                    if (idx >= candidates.length || this.customFlipSrc) return;
-                    const url = encodeURI(candidates[idx]);
-                    const probe = new Audio();
-                    probe.preload = 'auto';
-                    const onReady = () => {
-                        if (!this.customFlipSrc) this.customFlipSrc = url;
-                    };
-                    probe.addEventListener('canplaythrough', onReady, { once: true });
-                    probe.addEventListener('loadeddata', onReady, { once: true });
-                    probe.addEventListener('error', () => tryHtmlAudio(idx + 1), { once: true });
-                    probe.src = url;
-                    probe.load();
-                };
-                tryHtmlAudio(0);
-
-                // Способ 2: загрузка через fetch для Web Audio API (стерео-эффект на GitHub Pages)
-                if (typeof fetch !== 'function' || window.location.protocol === 'file:') return;
-                const tryFetch = (idx) => {
-                    if (idx >= candidates.length) return;
-                    fetch(encodeURI(candidates[idx]))
-                        .then((res) => (res.ok ? res.arrayBuffer() : null))
-                        .then((buf) => {
-                            if (buf) {
-                                this.customFlipAudioData = buf;
-                                if (this.ctx && !this.customFlipBuffer) {
-                                    this.decodeCustomFlip();
-                                }
-                            } else {
-                                tryFetch(idx + 1);
-                            }
-                        })
-                        .catch(() => tryFetch(idx + 1));
-                };
-                tryFetch(0);
-            }
-
-            decodeCustomFlip() {
-                if (!this.ctx || !this.customFlipAudioData || this.customFlipBuffer) return;
-                const copy = this.customFlipAudioData.slice(0);
-                this.ctx.decodeAudioData(
-                    copy,
-                    (decoded) => {
-                        this.customFlipBuffer = decoded;
-                    },
-                    () => {}
-                );
-            }
-
-            initCtx() {
-                if (!this.ctx) {
-                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                    this.ctx = new AudioCtx();
-                    this.masterGain = this.ctx.createGain();
-                    this.masterGain.gain.setValueAtTime(0.0001, this.ctx.currentTime);
-                    this.masterGain.connect(this.ctx.destination);
-                    if (this.customFlipAudioData && !this.customFlipBuffer) {
-                        this.decodeCustomFlip();
-                    }
-                }
-                if (this.ctx.state === 'suspended') {
-                    this.ctx.resume();
-                }
-            }
-
-            playPageFlipSound(direction = 'next') {
-                if (!this.sfxEnabled) return;
-                try {
-                    // 1. Если файл уже декодирован в Web Audio — играем со стерео-эффектом
-                    if (this.customFlipBuffer && this.ctx) {
-                        if (this.ctx.state === 'suspended') this.ctx.resume();
-                        const ctx = this.ctx;
-                        const now = ctx.currentTime;
-                        const hasPanner = typeof ctx.createStereoPanner === 'function';
-                        const panner = hasPanner ? ctx.createStereoPanner() : null;
-                        const startPan = direction === 'prev' ? -0.45 : 0.45;
-                        if (panner) {
-                            panner.pan.setValueAtTime(startPan, now);
-                            panner.pan.linearRampToValueAtTime(-startPan, now + 0.34);
-                            panner.connect(ctx.destination);
-                        }
-                        const src = ctx.createBufferSource();
-                        src.buffer = this.customFlipBuffer;
-                        src.playbackRate.setValueAtTime(0.96 + Math.random() * 0.08, now);
-                        const gain = ctx.createGain();
-                        gain.gain.setValueAtTime(0.75, now);
-                        src.connect(gain);
-                        gain.connect(panner || ctx.destination);
-                        src.start(now);
-                        return;
-                    }
-
-                    // 2. Если файл найден через HTML5 Audio (работает и на GitHub Pages, и локально с диска)
-                    if (this.customFlipSrc) {
-                        const flipEl = new Audio(this.customFlipSrc);
-                        flipEl.volume = 0.75;
-                        flipEl.playbackRate = 0.96 + Math.random() * 0.08;
-                        flipEl.play().catch(() => {});
-                        return;
-                    }
-
-                    this.initCtx();
-                    const ctx = this.ctx;
-                    const now = ctx.currentTime;
-
-                    // Стерео-панорама: вперёд — справа налево, назад — слева направо
-                    const hasPanner = typeof ctx.createStereoPanner === 'function';
-                    const panner = hasPanner ? ctx.createStereoPanner() : null;
-                    const startPan = direction === 'prev' ? -0.45 : 0.45;
-                    const endPan = -startPan;
-                    if (panner) {
-                        panner.pan.setValueAtTime(startPan, now);
-                        panner.pan.linearRampToValueAtTime(endPan, now + 0.34);
-                        panner.connect(ctx.destination);
-                    }
-                    const outNode = panner || ctx.destination;
-
-                    // Лёгкая случайная вариация высоты и длительности для естественности
-                    const pitchVar = 0.92 + Math.random() * 0.16;
-                    const totalDur = 0.40;
-                    const sampleCount = Math.floor(ctx.sampleRate * totalDur);
-
-                    // Генерация мягкого «бумажного» шума с микро-фактурой волокон
-                    const paperBuf = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
-                    const data = paperBuf.getChannelData(0);
-                    let b0 = 0, b1 = 0, b2 = 0, b3 = 0;
-                    for (let i = 0; i < sampleCount; i++) {
-                        const white = Math.random() * 2 - 1;
-                        b0 = 0.997 * b0 + white * 0.032;
-                        b1 = 0.985 * b1 + white * 0.036;
-                        b2 = 0.950 * b2 + white * 0.048;
-                        b3 = 0.820 * b3 + white * 0.085;
-                        // Микро-модуляция имитирует трение шероховатой бумаги
-                        const grain = 0.85 + 0.15 * Math.sin(i * 0.018);
-                        data[i] = (b0 + b1 + b2 + b3 + white * 0.09) * 0.55 * grain;
-                    }
-
-                    // ФАЗА 1: Лёгкое поддевание и отрыв уголка листа (0.00с – 0.09с)
-                    const peelSrc = ctx.createBufferSource();
-                    peelSrc.buffer = paperBuf;
-                    const peelFilter = ctx.createBiquadFilter();
-                    peelFilter.type = 'bandpass';
-                    peelFilter.Q.setValueAtTime(2.2, now);
-                    peelFilter.frequency.setValueAtTime(2100 * pitchVar, now);
-                    peelFilter.frequency.exponentialRampToValueAtTime(3400 * pitchVar, now + 0.075);
-
-                    const peelGain = ctx.createGain();
-                    peelGain.gain.setValueAtTime(0.0001, now);
-                    peelGain.gain.linearRampToValueAtTime(0.075, now + 0.025);
-                    peelGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.095);
-
-                    peelSrc.connect(peelFilter);
-                    peelFilter.connect(peelGain);
-                    peelGain.connect(outNode);
-                    peelSrc.start(now, 0, 0.10);
-
-                    // ФАЗА 2: Основной воздушный взмах и скольжение страницы (0.04с – 0.30с)
-                    const bodySrc = ctx.createBufferSource();
-                    bodySrc.buffer = paperBuf;
-                    const bodyLow = ctx.createBiquadFilter();
-                    bodyLow.type = 'bandpass';
-                    bodyLow.Q.setValueAtTime(1.15, now + 0.04);
-                    bodyLow.frequency.setValueAtTime(420 * pitchVar, now + 0.04);
-                    bodyLow.frequency.exponentialRampToValueAtTime(1250 * pitchVar, now + 0.15);
-                    bodyLow.frequency.exponentialRampToValueAtTime(360 * pitchVar, now + 0.29);
-
-                    const bodyGain = ctx.createGain();
-                    bodyGain.gain.setValueAtTime(0.0001, now + 0.04);
-                    bodyGain.gain.linearRampToValueAtTime(0.24, now + 0.13);
-                    bodyGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.30);
-
-                    bodySrc.connect(bodyLow);
-                    bodyLow.connect(bodyGain);
-                    bodyGain.connect(outNode);
-                    bodySrc.start(now + 0.04, 0.03, 0.27);
-
-                    // ФАЗА 3: Шёлковое шуршание глянца при изгибе (0.07с – 0.25с)
-                    const silkSrc = ctx.createBufferSource();
-                    silkSrc.buffer = paperBuf;
-                    const silkFilter = ctx.createBiquadFilter();
-                    silkFilter.type = 'highpass';
-                    silkFilter.frequency.setValueAtTime(2400 * pitchVar, now + 0.07);
-                    silkFilter.frequency.exponentialRampToValueAtTime(1500 * pitchVar, now + 0.24);
-
-                    const silkGain = ctx.createGain();
-                    silkGain.gain.setValueAtTime(0.0001, now + 0.07);
-                    silkGain.gain.linearRampToValueAtTime(0.055, now + 0.14);
-                    silkGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
-
-                    silkSrc.connect(silkFilter);
-                    silkFilter.connect(silkGain);
-                    silkGain.connect(outNode);
-                    silkSrc.start(now + 0.07, 0.06, 0.20);
-
-                    // ФАЗА 4: Мягкое приземление страницы на стопку (0.24с – 0.38с)
-                    const settleSrc = ctx.createBufferSource();
-                    settleSrc.buffer = paperBuf;
-                    const settleFilter = ctx.createBiquadFilter();
-                    settleFilter.type = 'lowpass';
-                    settleFilter.frequency.setValueAtTime(680 * pitchVar, now + 0.24);
-                    settleFilter.frequency.exponentialRampToValueAtTime(190, now + 0.37);
-
-                    const settleGain = ctx.createGain();
-                    settleGain.gain.setValueAtTime(0.0001, now + 0.24);
-                    settleGain.gain.linearRampToValueAtTime(0.16, now + 0.275);
-                    settleGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.38);
-
-                    settleSrc.connect(settleFilter);
-                    settleFilter.connect(settleGain);
-                    settleGain.connect(outNode);
-                    settleSrc.start(now + 0.24, 0.12, 0.16);
-
-                    // Тихий воздушный «хлопок» подушки при опускании плотного листа
-                    const thumpOsc = ctx.createOscillator();
-                    const thumpGain = ctx.createGain();
-                    thumpOsc.type = 'sine';
-                    thumpOsc.frequency.setValueAtTime(135 * pitchVar, now + 0.25);
-                    thumpOsc.frequency.exponentialRampToValueAtTime(58, now + 0.35);
-
-                    thumpGain.gain.setValueAtTime(0.0001, now + 0.25);
-                    thumpGain.gain.linearRampToValueAtTime(0.045, now + 0.27);
-                    thumpGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.36);
-
-                    thumpOsc.connect(thumpGain);
-                    thumpGain.connect(outNode);
-                    thumpOsc.start(now + 0.25);
-                    thumpOsc.stop(now + 0.37);
-                } catch (e) {
-                    // Игнорируем, если аудиоконтекст заблокирован до первого клика
-                }
-            }
-
-            toggleSfx() {
-                this.sfxEnabled = !this.sfxEnabled;
-                const btn = document.getElementById('sfxToggleBtn');
-                const icon = document.getElementById('sfxBtnIcon');
-                if (btn) btn.classList.toggle('muted', !this.sfxEnabled);
-                if (icon) icon.textContent = this.sfxEnabled ? '📄' : '🔇';
-                if (this.sfxEnabled) this.playPageFlipSound();
-            }
-
-            setTrackTitle(title) {
-                const text = `♪ ${title || 'Музыка альбома'}`;
-                const trackEl = document.getElementById('marqueeTrack');
-                if (trackEl) {
-                    trackEl.innerHTML = `
-                        <span class="marquee-item">${text}</span>
-                        <span class="marquee-item">${text}</span>
-                    `;
-                }
-            }
-
-            clearFadeTimer() {
-                if (this.fadeTimer) {
-                    clearInterval(this.fadeTimer);
-                    this.fadeTimer = null;
-                }
-            }
-
-            fadeInHtmlAudio(el, targetVol) {
-                this.clearFadeTimer();
-                el.volume = 0;
-                if (targetVol <= 0) return;
-                const stepVal = targetVol / 18;
-                this.fadeTimer = setInterval(() => {
-                    if (!this.htmlAudio || this.htmlAudio !== el || !this.isPlaying) {
-                        this.clearFadeTimer();
-                        return;
-                    }
-                    const nextVol = Math.min(targetVol, el.volume + stepVal);
-                    el.volume = nextVol;
-                    if (nextVol >= targetVol) this.clearFadeTimer();
-                }, 60);
-            }
-
-            play(trip) {
-                this.stopImmediate();
-                try { this.initCtx(); } catch (e) {}
-                this.currentTrip = trip;
-                this.isPlaying = true;
-                this.isMuted = false;
-                this.setTrackTitle(trip.trackTitle || trip.title);
-                this.updateUI();
-
-                if (trip.audioSrc && trip.audioSrc.trim() !== '') {
-                    const el = new Audio(trip.audioSrc);
-                    el.loop = true;
-                    el.volume = 0;
-                    this.htmlAudio = el;
-
-                    // Дополнительная гарантия цикличного повтора трека на всех мобильных браузерах
-                    el.addEventListener('ended', () => {
-                        if (this.htmlAudio === el && this.isPlaying) {
-                            el.currentTime = 0;
-                            el.play().catch(() => {});
-                        }
-                    });
-
-                    let fellBack = false;
-                    const fallbackToSynth = () => {
-                        if (fellBack || this.htmlAudio !== el) return;
-                        fellBack = true;
-                        try { el.pause(); } catch (e) {}
-                        this.htmlAudio = null;
-                        if (this.isPlaying && this.currentTrip === trip) {
-                            this.startSynth(trip.synthTheme || 'spb');
-                        }
-                    };
-
-                    el.addEventListener('error', fallbackToSynth, { once: true });
-
-                    const playPromise = el.play();
-                    if (playPromise && typeof playPromise.then === 'function') {
-                        playPromise
-                            .then(() => {
-                                if (this.htmlAudio === el && this.isPlaying) {
-                                    this.fadeInHtmlAudio(el, this.isMuted ? 0 : this.volume);
-                                }
-                            })
-                            .catch(fallbackToSynth);
-                    } else {
-                        this.fadeInHtmlAudio(el, this.isMuted ? 0 : this.volume);
-                    }
-                } else {
-                    this.startSynth(trip.synthTheme || 'spb');
-                }
-            }
-
-            startOceanWaves() {
-                this.stopOceanWaves();
-                if (!this.ctx || !this.masterGain) return;
-                try {
-                    const ctx = this.ctx;
-                    const len = ctx.sampleRate * 4;
-                    const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-                    const ch = buf.getChannelData(0);
-                    let last = 0;
-                    for (let i = 0; i < len; i++) {
-                        const white = Math.random() * 2 - 1;
-                        last = (last + 0.02 * white) / 1.02;
-                        ch[i] = last * 1.8;
-                    }
-                    const src = ctx.createBufferSource();
-                    src.buffer = buf;
-                    src.loop = true;
-
-                    const filter = ctx.createBiquadFilter();
-                    filter.type = 'lowpass';
-                    filter.frequency.setValueAtTime(340, ctx.currentTime);
-
-                    const gain = ctx.createGain();
-                    gain.gain.setValueAtTime(0.035, ctx.currentTime);
-
-                    const lfo = ctx.createOscillator();
-                    const lfoGain = ctx.createGain();
-                    lfo.frequency.setValueAtTime(0.14, ctx.currentTime);
-                    lfoGain.gain.setValueAtTime(0.025, ctx.currentTime);
-                    lfo.connect(lfoGain);
-                    lfoGain.connect(gain.gain);
-
-                    src.connect(filter);
-                    filter.connect(gain);
-                    gain.connect(this.masterGain);
-
-                    src.start();
-                    lfo.start();
-                    this.oceanNodes = { src, lfo, gain };
-                } catch (e) {}
-            }
-
-            stopOceanWaves() {
-                if (!this.oceanNodes) return;
-                try { this.oceanNodes.src.stop(); } catch (e) {}
-                try { this.oceanNodes.lfo.stop(); } catch (e) {}
-                try { this.oceanNodes.gain.disconnect(); } catch (e) {}
-                this.oceanNodes = null;
-            }
-
-            startSynth(theme) {
-                this.stopSynth();
-                try {
-                    this.initCtx();
-                    const ctx = this.ctx;
-                    const now = ctx.currentTime;
-                    const targetVol = this.isMuted ? 0.0001 : Math.max(0.0001, this.volume * 0.45);
-                    this.masterGain.gain.cancelScheduledValues(now);
-                    this.masterGain.gain.setValueAtTime(0.0001, now);
-                    this.masterGain.gain.linearRampToValueAtTime(targetVol, now + 1.2);
-
-                    const themes = {
-                        spb: {
-                            interval: 3400,
-                            chords: [
-                                [220.0, 261.63, 329.63, 392.0],
-                                [174.61, 220.0, 261.63, 329.63],
-                                [196.0, 246.94, 293.66, 392.0],
-                                [164.81, 246.94, 329.63, 392.0]
-                            ],
-                            wave: 'triangle',
-                            melodyWave: 'sine',
-                            ocean: false
-                        },
-                        sukko: {
-                            interval: 3000,
-                            chords: [
-                                [196.0, 246.94, 293.66, 369.99],
-                                [164.81, 246.94, 293.66, 329.63],
-                                [130.81, 196.0, 246.94, 329.63],
-                                [146.83, 220.0, 293.66, 369.99]
-                            ],
-                            wave: 'sine',
-                            melodyWave: 'triangle',
-                            ocean: true
-                        },
-                        volna: {
-                            interval: 2800,
-                            chords: [
-                                [174.61, 220.0, 261.63, 329.63],
-                                [196.0, 246.94, 293.66, 349.23],
-                                [164.81, 196.0, 246.94, 293.66],
-                                [220.0, 261.63, 329.63, 392.0]
-                            ],
-                            wave: 'sine',
-                            melodyWave: 'sine',
-                            ocean: false
-                        },
-                        all: {
-                            interval: 3200,
-                            chords: [
-                                [261.63, 329.63, 392.0, 493.88],
-                                [220.0, 261.63, 329.63, 392.0],
-                                [174.61, 220.0, 261.63, 329.63],
-                                [196.0, 246.94, 293.66, 392.0]
-                            ],
-                            wave: 'sine',
-                            melodyWave: 'triangle',
-                            ocean: false
-                        }
-                    };
-
-                    const cfg = themes[theme] || themes.spb;
-                    if (cfg.ocean) this.startOceanWaves();
-                    this.chordIdx = 0;
-
-                    const playChord = () => {
-                        if (!this.isPlaying || !this.ctx) return;
-                        const t = this.ctx.currentTime;
-                        const chord = cfg.chords[this.chordIdx % cfg.chords.length];
-                        this.chordIdx++;
-
-                        chord.forEach((freq, idx) => {
-                            const osc = this.ctx.createOscillator();
-                            const g = this.ctx.createGain();
-                            osc.type = idx === 0 ? 'sine' : cfg.wave;
-                            osc.frequency.setValueAtTime(freq, t);
-
-                            const peak = idx === 0 ? 0.14 : 0.085;
-                            g.gain.setValueAtTime(0.0001, t);
-                            g.gain.linearRampToValueAtTime(peak, t + 0.55);
-                            g.gain.exponentialRampToValueAtTime(0.0001, t + cfg.interval / 1000 + 0.5);
-
-                            osc.connect(g);
-                            g.connect(this.masterGain);
-                            osc.start(t);
-                            osc.stop(t + cfg.interval / 1000 + 0.6);
-                        });
-
-                        // Мягкий арпеджио-перебор поверх аккорда
-                        chord.slice(1).forEach((freq, i) => {
-                            const delay = 450 + i * 520;
-                            const st = setTimeout(() => {
-                                if (!this.isPlaying || !this.ctx) return;
-                                const nt = this.ctx.currentTime;
-                                const mOsc = this.ctx.createOscillator();
-                                const mGain = this.ctx.createGain();
-                                mOsc.type = cfg.melodyWave;
-                                mOsc.frequency.setValueAtTime(freq * 2, nt);
-
-                                mGain.gain.setValueAtTime(0.0001, nt);
-                                mGain.gain.linearRampToValueAtTime(0.05, nt + 0.06);
-                                mGain.gain.exponentialRampToValueAtTime(0.0001, nt + 1.3);
-
-                                mOsc.connect(mGain);
-                                mGain.connect(this.masterGain);
-                                mOsc.start(nt);
-                                mOsc.stop(nt + 1.35);
-                            }, delay);
-                            this.subTimers.push(st);
-                        });
-                    };
-
-                    playChord();
-                    this.synthTimer = setInterval(playChord, cfg.interval);
-                } catch (e) {}
-            }
-
-            stopSynth() {
-                if (this.synthTimer) {
-                    clearInterval(this.synthTimer);
-                    this.synthTimer = null;
-                }
-                this.subTimers.forEach((id) => clearTimeout(id));
-                this.subTimers = [];
-                this.stopOceanWaves();
-            }
-
-            fadeOut(durationMs = 1600) {
-                this.clearFadeTimer();
-                if (!this.isPlaying) return;
-                this.isPlaying = false;
-                this.updateUI();
-
-                if (this.htmlAudio) {
-                    const el = this.htmlAudio;
-                    const startVol = el.volume;
-                    const steps = 20;
-                    const stepTime = Math.max(25, Math.floor(durationMs / steps));
-                    let count = 0;
-                    this.fadeTimer = setInterval(() => {
-                        count++;
-                        const nextVol = Math.max(0, startVol * (1 - count / steps));
-                        el.volume = nextVol;
-                        if (count >= steps) {
-                            this.clearFadeTimer();
-                            try { el.pause(); } catch (e) {}
-                        }
-                    }, stepTime);
-                }
-
-                if (this.ctx && this.masterGain) {
-                    const now = this.ctx.currentTime;
-                    this.masterGain.gain.cancelScheduledValues(now);
-                    this.masterGain.gain.setValueAtTime(Math.max(0.0001, this.masterGain.gain.value), now);
-                    this.masterGain.gain.exponentialRampToValueAtTime(0.0001, now + durationMs / 1000);
-                    setTimeout(() => {
-                        if (!this.isPlaying) this.stopSynth();
-                    }, durationMs + 100);
-                }
-            }
-
-            stopImmediate() {
-                this.clearFadeTimer();
-                this.isPlaying = false;
-                if (this.htmlAudio) {
-                    try { this.htmlAudio.pause(); } catch (e) {}
-                    this.htmlAudio = null;
-                }
-                this.stopSynth();
-                if (this.ctx && this.masterGain) {
-                    try {
-                        this.masterGain.gain.cancelScheduledValues(this.ctx.currentTime);
-                        this.masterGain.gain.setValueAtTime(0.0001, this.ctx.currentTime);
-                    } catch (e) {}
-                }
-                this.updateUI();
-            }
-
-            togglePlay() {
-                if (!this.currentTrip) return;
-                if (this.isPlaying) {
-                    this.isPlaying = false;
-                    this.clearFadeTimer();
-                    if (this.htmlAudio) {
-                        try { this.htmlAudio.pause(); } catch (e) {}
-                    }
-                    this.stopSynth();
-                    if (this.ctx && this.masterGain) {
-                        this.masterGain.gain.setValueAtTime(0.0001, this.ctx.currentTime);
-                    }
-                    this.updateUI();
-                } else {
-                    if (this.htmlAudio) {
-                        this.isPlaying = true;
-                        this.htmlAudio.play()
-                            .then(() => this.fadeInHtmlAudio(this.htmlAudio, this.volume))
-                            .catch(() => this.startSynth(this.currentTrip.synthTheme || 'spb'));
-                        this.updateUI();
-                    } else {
-                        this.play(this.currentTrip);
-                    }
-                }
-            }
-
-            setVolume(val) {
-                this.volume = Math.max(0, Math.min(1, parseFloat(val)));
-                this.isMuted = this.volume === 0;
-                if (this.htmlAudio && this.isPlaying) {
-                    this.htmlAudio.volume = this.volume;
-                }
-                if (this.ctx && this.masterGain && this.isPlaying) {
-                    this.masterGain.gain.setTargetAtTime(Math.max(0.0001, this.volume * 0.45), this.ctx.currentTime, 0.08);
-                }
-            }
-
-            updateUI() {
-                const btn = document.getElementById('audioToggleBtn');
-                const eq = document.getElementById('eqBars');
-                const mq = document.getElementById('marqueeWrap');
-                if (btn) btn.textContent = this.isPlaying ? '⏸' : '▶';
-                if (eq) eq.classList.toggle('paused', !this.isPlaying);
-                if (mq) mq.classList.toggle('paused', !this.isPlaying);
+        function setAtmosphereTheme(theme) {
+            activeAtmosphere = theme || null;
+            if (typeof resetAtmosphereParticles === 'function') {
+                resetAtmosphereParticles();
             }
         }
 
-        // =====================================================================
-        // 3. ЗВЁЗДНОЕ НЕБО НА CANVAS (МЕРЦАНИЕ + ПАДАЮЩИЕ ЗВЁЗДЫ)
-        // =====================================================================
         function initStarfield() {
             const canvas = document.getElementById('starfieldCanvas');
             if (!canvas) return;
@@ -3404,6 +3079,71 @@
             let height = 0;
             let stars = [];
             let shootingStars = [];
+            let atmosParticles = [];
+
+            const createAtmosParticle = (randomY = true) => {
+                if (activeAtmosphere === 'spb') {
+                    // Мягкие снежинки
+                    return {
+                        x: Math.random() * width,
+                        y: randomY ? Math.random() * height : -12,
+                        r: Math.random() * 2.4 + 1.0,
+                        vx: (Math.random() - 0.5) * 0.45,
+                        vy: Math.random() * 0.85 + 0.35,
+                        phase: Math.random() * Math.PI * 2,
+                        alpha: Math.random() * 0.5 + 0.25
+                    };
+                }
+                if (activeAtmosphere === 'sukko') {
+                    // Тёплые золотые искорки заката, плавно плывущие вверх
+                    return {
+                        x: Math.random() * width,
+                        y: randomY ? Math.random() * height : height + 12,
+                        r: Math.random() * 2.2 + 0.9,
+                        vx: (Math.random() - 0.5) * 0.5,
+                        vy: -(Math.random() * 0.65 + 0.25),
+                        phase: Math.random() * Math.PI * 2,
+                        alpha: Math.random() * 0.55 + 0.25,
+                        color: Math.random() > 0.4 ? '#fb923c' : '#fde68a'
+                    };
+                }
+                if (activeAtmosphere === 'volna') {
+                    // Мягкие бирюзовые блики и пузырьки воды
+                    return {
+                        x: Math.random() * width,
+                        y: randomY ? Math.random() * height : height + 16,
+                        r: Math.random() * 3.4 + 1.4,
+                        vx: (Math.random() - 0.5) * 0.4,
+                        vy: -(Math.random() * 0.5 + 0.2),
+                        phase: Math.random() * Math.PI * 2,
+                        alpha: Math.random() * 0.38 + 0.16,
+                        color: Math.random() > 0.45 ? '#2dd4bf' : '#7dd3fc'
+                    };
+                }
+                if (activeAtmosphere === 'all') {
+                    // Лёгкая мерцающая звёздная пыль
+                    return {
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        r: Math.random() * 2.0 + 0.8,
+                        vx: (Math.random() - 0.5) * 0.35,
+                        vy: (Math.random() - 0.5) * 0.35,
+                        phase: Math.random() * Math.PI * 2,
+                        alpha: Math.random() * 0.5 + 0.2,
+                        color: Math.random() > 0.5 ? '#e879f9' : '#f5d07a'
+                    };
+                }
+                return null;
+            };
+
+            resetAtmosphereParticles = () => {
+                if (!activeAtmosphere || !width || !height) {
+                    atmosParticles = [];
+                    return;
+                }
+                const count = Math.min(55, Math.max(24, Math.floor((width * height) / 28000)));
+                atmosParticles = Array.from({ length: count }, () => createAtmosParticle(true)).filter(Boolean);
+            };
 
             const resize = () => {
                 const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -3425,6 +3165,7 @@
                     speed: Math.random() * 0.015 + 0.005,
                     tint: Math.random() > 0.78 ? '#f5d07a' : (Math.random() > 0.5 ? '#bae6fd' : '#ffffff')
                 }));
+                resetAtmosphereParticles();
             };
 
             const spawnShootingStar = () => {
@@ -3451,6 +3192,52 @@
                     ctx.fillStyle = s.tint;
                     ctx.globalAlpha = a;
                     ctx.fill();
+                }
+
+                // Атмосферные частицы текущей главы
+                if (activeAtmosphere && atmosParticles.length > 0) {
+                    for (let i = 0; i < atmosParticles.length; i++) {
+                        const p = atmosParticles[i];
+                        p.phase += 0.02;
+                        p.x += p.vx + Math.sin(p.phase) * 0.28;
+                        p.y += p.vy;
+
+                        if (activeAtmosphere === 'spb') {
+                            ctx.beginPath();
+                            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                            ctx.fillStyle = '#e0f2fe';
+                            ctx.globalAlpha = p.alpha;
+                            ctx.fill();
+                            if (p.y > height + 12) Object.assign(p, createAtmosParticle(false));
+                        } else if (activeAtmosphere === 'sukko') {
+                            const pulse = 0.65 + 0.35 * Math.sin(p.phase * 1.6);
+                            ctx.beginPath();
+                            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                            ctx.fillStyle = p.color;
+                            ctx.globalAlpha = p.alpha * pulse;
+                            ctx.fill();
+                            if (p.y < -12) Object.assign(p, createAtmosParticle(false));
+                        } else if (activeAtmosphere === 'volna') {
+                            ctx.beginPath();
+                            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                            ctx.strokeStyle = p.color;
+                            ctx.lineWidth = 1;
+                            ctx.globalAlpha = p.alpha;
+                            ctx.stroke();
+                            if (p.y < -16) Object.assign(p, createAtmosParticle(false));
+                        } else if (activeAtmosphere === 'all') {
+                            const twinkle = 0.4 + 0.6 * Math.abs(Math.sin(p.phase));
+                            ctx.beginPath();
+                            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                            ctx.fillStyle = p.color;
+                            ctx.globalAlpha = p.alpha * twinkle;
+                            ctx.fill();
+                            if (p.x < -10) p.x = width + 10;
+                            if (p.x > width + 10) p.x = -10;
+                            if (p.y < -10) p.y = height + 10;
+                            if (p.y > height + 10) p.y = -10;
+                        }
+                    }
                 }
 
                 spawnShootingStar();
@@ -3487,6 +3274,435 @@
         }
 
         // =====================================================================
+        // 3.5. АУДИОДВИЖОК (СВОИ MP3 + 4 ПРОЦЕДУРНЫХ ТРЕКА + ШЕЛЕСТ СТРАНИЦ)
+        // =====================================================================
+        class JournalAudioEngine {
+            constructor() {
+                this.ctx = null;
+                this.masterGain = null;
+                this.audioEl = null;
+                this.currentTrip = null;
+                this.isPlaying = false;
+                this.volume = 0.55;
+                this.sfxEnabled = true;
+                this.synthTimer = null;
+                this.synthNodes = [];
+                this.fadeTimer = null;
+                this.customFlipBuffer = null;
+                this.customFlipAudio = null;
+                this.flipLoadAttempted = false;
+                this.flipCandidates = [
+                    'audio/page-flip.mp3',
+                    'page-flip.mp3',
+                    'audio/перелистывание-страницы-в-книге-34003.mp3'
+                ];
+            }
+
+            initCtx() {
+                try {
+                    if (!this.ctx) {
+                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                        if (!AudioCtx) return null;
+                        this.ctx = new AudioCtx();
+                        this.masterGain = this.ctx.createGain();
+                        this.masterGain.gain.value = this.volume;
+                        this.masterGain.connect(this.ctx.destination);
+                    }
+                    if (this.ctx.state === 'suspended') {
+                        this.ctx.resume().catch(() => {});
+                    }
+                    return this.ctx;
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            async preloadCustomFlip() {
+                if (this.flipLoadAttempted) return;
+                this.flipLoadAttempted = true;
+
+                // 1) Попытка загрузки через fetch + Web Audio API (работает на GitHub Pages)
+                const ctx = this.initCtx();
+                if (ctx && window.location.protocol !== 'file:') {
+                    for (const url of this.flipCandidates) {
+                        try {
+                            const res = await fetch(url);
+                            if (res.ok) {
+                                const arr = await res.arrayBuffer();
+                                this.customFlipBuffer = await ctx.decodeAudioData(arr);
+                                return;
+                            }
+                        } catch (e) {}
+                    }
+                }
+
+                // 2) Резервная загрузка через HTML5 Audio (работает и локально file://)
+                for (const url of this.flipCandidates) {
+                    try {
+                        const ok = await new Promise((resolve) => {
+                            const a = new Audio();
+                            a.preload = 'auto';
+                            const done = (val) => {
+                                a.oncanplaythrough = null;
+                                a.onerror = null;
+                                resolve(val);
+                            };
+                            a.oncanplaythrough = () => done(true);
+                            a.onerror = () => done(false);
+                            a.src = url;
+                            setTimeout(() => done(false), 1800);
+                        });
+                        if (ok) {
+                            this.customFlipAudio = new Audio(url);
+                            this.customFlipAudio.preload = 'auto';
+                            return;
+                        }
+                    } catch (e) {}
+                }
+            }
+
+            playPageFlipSound(direction = 'next') {
+                if (!this.sfxEnabled) return;
+                const ctx = this.initCtx();
+
+                if (this.customFlipBuffer && ctx) {
+                    try {
+                        const src = ctx.createBufferSource();
+                        src.buffer = this.customFlipBuffer;
+                        src.playbackRate.value = 0.96 + Math.random() * 0.08;
+                        const gain = ctx.createGain();
+                        gain.gain.value = Math.min(1, this.volume * 0.9 + 0.15);
+                        src.connect(gain);
+                        gain.connect(ctx.destination);
+                        src.start(0);
+                        return;
+                    } catch (e) {}
+                }
+
+                if (this.customFlipAudio) {
+                    try {
+                        const clone = this.customFlipAudio.cloneNode();
+                        clone.volume = Math.min(1, this.volume * 0.9 + 0.15);
+                        clone.play().catch(() => {});
+                        return;
+                    } catch (e) {}
+                }
+
+                // Встроенный реалистичный 4-фазный синтез шелеста бумаги
+                if (!ctx) return;
+                try {
+                    const now = ctx.currentTime;
+                    const dur = 0.34;
+                    const bufferSize = Math.floor(ctx.sampleRate * dur);
+                    const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                    const data = noiseBuffer.getChannelData(0);
+                    let last = 0;
+                    for (let i = 0; i < bufferSize; i++) {
+                        const white = Math.random() * 2 - 1;
+                        last = (last + 0.08 * white) / 1.08;
+                        data[i] = last * 3.2;
+                    }
+
+                    const noise = ctx.createBufferSource();
+                    noise.buffer = noiseBuffer;
+
+                    const filter = ctx.createBiquadFilter();
+                    filter.type = 'bandpass';
+                    filter.Q.value = 1.6;
+                    filter.frequency.setValueAtTime(direction === 'next' ? 950 : 1250, now);
+                    filter.frequency.exponentialRampToValueAtTime(2400 + Math.random() * 400, now + 0.14);
+                    filter.frequency.exponentialRampToValueAtTime(620, now + dur);
+
+                    const gain = ctx.createGain();
+                    const peak = Math.max(0.08, this.volume * 0.42);
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.linearRampToValueAtTime(peak * 0.55, now + 0.03);
+                    gain.gain.linearRampToValueAtTime(peak, now + 0.14);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+                    noise.connect(filter);
+                    if (ctx.createStereoPanner) {
+                        const panner = ctx.createStereoPanner();
+                        panner.pan.setValueAtTime(direction === 'next' ? 0.45 : -0.45, now);
+                        panner.pan.linearRampToValueAtTime(direction === 'next' ? -0.45 : 0.45, now + dur);
+                        filter.connect(gain);
+                        gain.connect(panner);
+                        panner.connect(ctx.destination);
+                    } else {
+                        filter.connect(gain);
+                        gain.connect(ctx.destination);
+                    }
+
+                    noise.start(now);
+                    noise.stop(now + dur + 0.02);
+                } catch (e) {}
+            }
+
+            toggleSfx() {
+                this.sfxEnabled = !this.sfxEnabled;
+                const btn = document.getElementById('sfxToggleBtn');
+                const icon = document.getElementById('sfxBtnIcon');
+                if (btn) btn.classList.toggle('muted', !this.sfxEnabled);
+                if (icon) icon.textContent = this.sfxEnabled ? '📄' : '🔇';
+                if (this.sfxEnabled) this.playPageFlipSound('next');
+            }
+
+            updateUI() {
+                const btn = document.getElementById('audioToggleBtn');
+                const eq = document.getElementById('eqBars');
+                const wrap = document.getElementById('marqueeWrap');
+                const track = document.getElementById('marqueeTrack');
+                const title = this.currentTrip ? `♪ ${this.currentTrip.trackTitle}` : '♪ Музыка альбома';
+
+                if (btn) btn.textContent = this.isPlaying ? '⏸' : '▶';
+                if (eq) eq.classList.toggle('paused', !this.isPlaying);
+                if (wrap) wrap.classList.toggle('paused', !this.isPlaying);
+                if (track) {
+                    track.innerHTML = `<span class="marquee-item">${title}</span><span class="marquee-item">${title}</span>`;
+                }
+            }
+
+            stopSynth() {
+                if (this.synthTimer) {
+                    clearInterval(this.synthTimer);
+                    this.synthTimer = null;
+                }
+                this.synthNodes.forEach((n) => {
+                    try { n.stop(); } catch (e) {}
+                    try { n.disconnect(); } catch (e) {}
+                });
+                this.synthNodes = [];
+            }
+
+            startSynth(theme) {
+                this.stopSynth();
+                const ctx = this.initCtx();
+                if (!ctx || !this.masterGain) return;
+
+                this.masterGain.gain.cancelScheduledValues(ctx.currentTime);
+                this.masterGain.gain.setValueAtTime(0.001, ctx.currentTime);
+                this.masterGain.gain.linearRampToValueAtTime(this.volume, ctx.currentTime + 1.2);
+
+                const presets = {
+                    spb: {
+                        tempo: 1350,
+                        wave: 'triangle',
+                        chords: [
+                            [220.0, 261.63, 329.63, 392.0],
+                            [174.61, 220.0, 261.63, 329.63],
+                            [196.0, 246.94, 293.66, 392.0],
+                            [164.81, 246.94, 329.63, 392.0]
+                        ]
+                    },
+                    sukko: {
+                        tempo: 1150,
+                        wave: 'sine',
+                        chords: [
+                            [261.63, 329.63, 392.0, 493.88],
+                            [220.0, 261.63, 329.63, 392.0],
+                            [174.61, 220.0, 261.63, 349.23],
+                            [196.0, 246.94, 293.66, 392.0]
+                        ]
+                    },
+                    volna: {
+                        tempo: 980,
+                        wave: 'sine',
+                        chords: [
+                            [293.66, 349.23, 440.0, 523.25],
+                            [261.63, 329.63, 392.0, 493.88],
+                            [220.0, 261.63, 329.63, 440.0],
+                            [196.0, 293.66, 392.0, 493.88]
+                        ]
+                    },
+                    all: {
+                        tempo: 1200,
+                        wave: 'triangle',
+                        chords: [
+                            [261.63, 329.63, 392.0, 523.25],
+                            [246.94, 293.66, 392.0, 493.88],
+                            [220.0, 261.63, 329.63, 440.0],
+                            [174.61, 220.0, 261.63, 349.23]
+                        ]
+                    }
+                };
+
+                const preset = presets[theme] || presets.all;
+                let step = 0;
+
+                const playStep = () => {
+                    if (!this.isPlaying || !this.ctx || !this.masterGain) return;
+                    const now = this.ctx.currentTime;
+                    const chord = preset.chords[step % preset.chords.length];
+                    chord.forEach((freq, idx) => {
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = idx === 0 ? 'sine' : preset.wave;
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+
+                        const noteGain = idx === 0 ? 0.14 : 0.075;
+                        gain.gain.setValueAtTime(0.0001, now + idx * 0.08);
+                        gain.gain.linearRampToValueAtTime(noteGain, now + idx * 0.08 + 0.18);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + (preset.tempo / 1000) * 1.45);
+
+                        osc.connect(gain);
+                        gain.connect(this.masterGain);
+                        osc.start(now + idx * 0.08);
+                        osc.stop(now + idx * 0.08 + (preset.tempo / 1000) * 1.5);
+                        this.synthNodes.push(osc);
+                    });
+                    if (this.synthNodes.length > 48) {
+                        this.synthNodes = this.synthNodes.slice(-24);
+                    }
+                    step++;
+                };
+
+                playStep();
+                this.synthTimer = setInterval(playStep, preset.tempo);
+            }
+
+            play(trip) {
+                this.stopImmediate();
+                this.currentTrip = trip;
+                this.isPlaying = true;
+                this.updateUI();
+                this.preloadCustomFlip();
+
+                if (trip && trip.audioSrc) {
+                    const audio = new Audio(trip.audioSrc);
+                    audio.loop = true;
+                    audio.volume = 0;
+                    this.audioEl = audio;
+
+                    let fellBack = false;
+                    const fallbackToSynth = () => {
+                        if (fellBack || this.audioEl !== audio) return;
+                        fellBack = true;
+                        this.audioEl = null;
+                        if (this.isPlaying) {
+                            this.startSynth(trip.synthTheme || 'all');
+                        }
+                    };
+
+                    audio.addEventListener('error', fallbackToSynth);
+                    audio.addEventListener('ended', () => {
+                        if (this.isPlaying && this.audioEl === audio) {
+                            audio.currentTime = 0;
+                            audio.play().catch(() => {});
+                        }
+                    });
+
+                    const playPromise = audio.play();
+                    if (playPromise && typeof playPromise.then === 'function') {
+                        playPromise.then(() => {
+                            if (this.audioEl !== audio || !this.isPlaying) return;
+                            // Плавное нарастание громкости MP3
+                            clearInterval(this.fadeTimer);
+                            let v = 0;
+                            this.fadeTimer = setInterval(() => {
+                                if (!this.audioEl || this.audioEl !== audio || !this.isPlaying) {
+                                    clearInterval(this.fadeTimer);
+                                    return;
+                                }
+                                v = Math.min(this.volume, v + 0.05);
+                                audio.volume = v;
+                                if (v >= this.volume) clearInterval(this.fadeTimer);
+                            }, 60);
+                        }).catch(fallbackToSynth);
+                    }
+                } else {
+                    this.startSynth(trip ? trip.synthTheme : 'all');
+                }
+            }
+
+            togglePlay() {
+                if (!this.currentTrip) return;
+                if (this.isPlaying) {
+                    this.isPlaying = false;
+                    clearInterval(this.fadeTimer);
+                    if (this.audioEl) {
+                        this.audioEl.pause();
+                    }
+                    this.stopSynth();
+                    this.updateUI();
+                } else {
+                    this.isPlaying = true;
+                    if (this.audioEl) {
+                        this.audioEl.volume = this.volume;
+                        this.audioEl.play().catch(() => {
+                            this.audioEl = null;
+                            this.startSynth(this.currentTrip.synthTheme);
+                        });
+                    } else {
+                        this.play(this.currentTrip);
+                        return;
+                    }
+                    this.updateUI();
+                }
+            }
+
+            setVolume(val) {
+                const v = Math.max(0, Math.min(1, parseFloat(val) || 0));
+                this.volume = v;
+                if (this.audioEl) {
+                    this.audioEl.volume = v;
+                }
+                if (this.masterGain && this.ctx) {
+                    this.masterGain.gain.setTargetAtTime(v, this.ctx.currentTime, 0.05);
+                }
+            }
+
+            fadeOut(durationMs = 2400) {
+                if (!this.isPlaying) return;
+                clearInterval(this.fadeTimer);
+
+                if (this.audioEl) {
+                    const audio = this.audioEl;
+                    const startVol = audio.volume;
+                    const steps = 24;
+                    const stepMs = Math.max(20, Math.floor(durationMs / steps));
+                    let currentStep = 0;
+                    this.fadeTimer = setInterval(() => {
+                        currentStep++;
+                        const nextVol = Math.max(0, startVol * (1 - currentStep / steps));
+                        audio.volume = nextVol;
+                        if (currentStep >= steps) {
+                            clearInterval(this.fadeTimer);
+                            audio.pause();
+                            this.isPlaying = false;
+                            this.updateUI();
+                        }
+                    }, stepMs);
+                } else if (this.masterGain && this.ctx) {
+                    const now = this.ctx.currentTime;
+                    this.masterGain.gain.cancelScheduledValues(now);
+                    this.masterGain.gain.setValueAtTime(this.masterGain.gain.value, now);
+                    this.masterGain.gain.linearRampToValueAtTime(0.0001, now + durationMs / 1000);
+                    this.fadeTimer = setTimeout(() => {
+                        this.stopSynth();
+                        this.isPlaying = false;
+                        this.updateUI();
+                    }, durationMs + 50);
+                }
+            }
+
+            stopImmediate() {
+                clearInterval(this.fadeTimer);
+                clearTimeout(this.fadeTimer);
+                this.fadeTimer = null;
+                this.isPlaying = false;
+                if (this.audioEl) {
+                    try {
+                        this.audioEl.pause();
+                        this.audioEl.src = '';
+                    } catch (e) {}
+                    this.audioEl = null;
+                }
+                this.stopSynth();
+                this.updateUI();
+            }
+        }
+
+        // =====================================================================
         // 4. СОСТОЯНИЕ ПРИЛОЖЕНИЯ И ГЛАВНЫЕ ФУНКЦИИ
         // =====================================================================
         const audioEngine = new JournalAudioEngine();
@@ -3515,6 +3731,16 @@
         // PWA
         let deferredPwaPrompt = null;
 
+        // Избранное (хранится в localStorage)
+        const FAV_STORAGE_KEY = 'familyJournalFavorites_v1';
+        let favoritesSet = new Set();
+
+        // Случайное воспоминание
+        let currentRandomItem = null;
+
+        // Кэш предзагруженных фото
+        const preloadedSrcs = new Set();
+
         function isMobileView() {
             return window.innerWidth <= 900;
         }
@@ -3526,6 +3752,155 @@
             toast.classList.add('show');
             clearTimeout(toast._t);
             toast._t = setTimeout(() => toast.classList.remove('show'), 3200);
+        }
+
+        // =====================================================================
+        // 4.1. ИЗБРАННОЕ, ПРЕДЗАГРУЗКА ФОТО И ПРЯМЫЕ ССЫЛКИ (#album/page)
+        // =====================================================================
+        function getPhotoKey(tripId, photoIdx) {
+            return `${tripId}:${photoIdx}`;
+        }
+
+        function loadFavorites() {
+            try {
+                const raw = localStorage.getItem(FAV_STORAGE_KEY);
+                if (raw) {
+                    const arr = JSON.parse(raw);
+                    if (Array.isArray(arr)) favoritesSet = new Set(arr);
+                }
+            } catch (e) {}
+            updateFavCountUI();
+        }
+
+        function saveFavorites() {
+            try {
+                localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(Array.from(favoritesSet)));
+            } catch (e) {}
+            updateFavCountUI();
+        }
+
+        function isFavorite(tripId, photoIdx) {
+            return favoritesSet.has(getPhotoKey(tripId, photoIdx));
+        }
+
+        function updateFavCountUI() {
+            const badge = document.getElementById('favCountBadge');
+            if (badge) badge.textContent = String(favoritesSet.size);
+        }
+
+        function syncVisibleHearts() {
+            document.querySelectorAll('.fav-heart-btn[data-fav-trip]').forEach((btn) => {
+                const tId = btn.getAttribute('data-fav-trip');
+                const pIdx = parseInt(btn.getAttribute('data-fav-idx'), 10);
+                const liked = isFavorite(tId, pIdx);
+                btn.classList.toggle('liked', liked);
+                btn.textContent = liked ? '❤️' : '🤍';
+                btn.title = liked ? 'Убрать из избранного' : 'Добавить в избранное';
+            });
+
+            if (lbOpen && currentTrip) {
+                const lbFav = document.getElementById('lbFavBtn');
+                if (lbFav) {
+                    const liked = isFavorite(currentTrip.id, lbCurrentPhotoIdx);
+                    lbFav.classList.toggle('liked', liked);
+                    lbFav.textContent = liked ? '❤️' : '🤍';
+                }
+            }
+
+            if (currentRandomItem) {
+                const rFav = document.getElementById('randomFavBtn');
+                if (rFav) {
+                    const liked = isFavorite(currentRandomItem.trip.id, currentRandomItem.photoIdx);
+                    rFav.classList.toggle('liked', liked);
+                    rFav.textContent = liked ? '❤️' : '🤍';
+                }
+            }
+        }
+
+        function toggleFavorite(tripId, photoIdx) {
+            const key = getPhotoKey(tripId, photoIdx);
+            if (favoritesSet.has(key)) {
+                favoritesSet.delete(key);
+                showToast('🤍 Убрано из избранного');
+            } else {
+                favoritesSet.add(key);
+                showToast('❤️ Добавлено в избранное');
+            }
+            saveFavorites();
+            syncVisibleHearts();
+        }
+
+        function preloadAdjacentPhotos() {
+            if (!currentTrip || !pages.length) return;
+            const centerIdx = isMobileView() ? currentMobileIdx : currentDesktopStep * 2;
+            const start = Math.max(0, centerIdx - 2);
+            const end = Math.min(pages.length - 1, centerIdx + 4);
+            for (let i = start; i <= end; i++) {
+                const p = pages[i];
+                if (p && p.type === 'photo' && p.photo && p.photo.src && !preloadedSrcs.has(p.photo.src)) {
+                    preloadedSrcs.add(p.photo.src);
+                    const img = new Image();
+                    img.src = p.photo.src;
+                }
+            }
+        }
+
+        function updateUrlHash() {
+            if (!currentTrip) return;
+            try {
+                const pageNum = (isMobileView() ? currentMobileIdx : currentDesktopStep * 2) + 1;
+                const nextHash = `#${currentTrip.id}/${pageNum}`;
+                if (window.location.hash !== nextHash) {
+                    history.replaceState(null, '', nextHash);
+                }
+            } catch (e) {}
+        }
+
+        function clearUrlHash() {
+            try {
+                if (window.location.hash) {
+                    history.replaceState(null, '', window.location.pathname + window.location.search);
+                }
+            } catch (e) {}
+        }
+
+        function copyTextToClipboard(text) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.top = '-9999px';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.select();
+                ta.setSelectionRange(0, text.length);
+                const ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                return ok;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function copyCurrentShareLink(customTripId = null, customPageNum = null) {
+            const tripId = customTripId || (currentTrip ? currentTrip.id : null);
+            if (!tripId) return;
+            const pageNum = customPageNum || ((isMobileView() ? currentMobileIdx : currentDesktopStep * 2) + 1);
+            const baseUrl = window.location.href.split('#')[0];
+            const shareUrl = `${baseUrl}#${tripId}/${pageNum}`;
+            const copied = copyTextToClipboard(shareUrl);
+            showToast(copied ? '🔗 Прямая ссылка на страницу скопирована!' : `🔗 Ссылка: #${tripId}/${pageNum}`);
+        }
+
+        function openFromHash() {
+            const raw = (window.location.hash || '').replace(/^#/, '').trim();
+            if (!raw) return;
+            const [tripId, pageStr] = raw.split('/');
+            const trip = TRIPS_DATA.find((t) => t.id === tripId);
+            if (!trip) return;
+            const targetPageIdx = pageStr ? Math.max(0, parseInt(pageStr, 10) - 1) : 0;
+            openTrip(trip.id, Number.isNaN(targetPageIdx) ? 0 : targetPageIdx);
         }
 
         // =====================================================================
@@ -3732,6 +4107,8 @@
 
             if (page.type === 'photo') {
                 const tilt = page.photoIdx % 2 === 0 ? '-1.2deg' : '1.2deg';
+                const tripId = currentTrip ? currentTrip.id : '';
+                const liked = isFavorite(tripId, page.photoIdx);
                 return `
                     <div class="page-inner">
                         <div class="page-body">
@@ -3739,6 +4116,7 @@
                                 <div class="photo-stage-slot">
                                     <div class="frame-polaroid" style="transform: rotate(${tilt});" data-zoom-idx="${page.photoIdx}" title="Нажмите на фото для увеличения">
                                         <span class="tape"></span>
+                                        <button type="button" class="fav-heart-btn ${liked ? 'liked' : ''}" data-fav-trip="${escapeHtml(tripId)}" data-fav-idx="${page.photoIdx}" title="${liked ? 'Убрать из избранного' : 'Добавить в избранное'}">${liked ? '❤️' : '🤍'}</button>
                                         <img src="${page.photo.src}" alt="${escapeHtml(page.photo.caption)}" loading="lazy"
                                              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                                         <div class="photo-fallback">
@@ -3789,6 +4167,17 @@
         }
 
         function bindPageInteractions(container) {
+            container.querySelectorAll('.fav-heart-btn[data-fav-trip]').forEach((btn) => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const tId = btn.getAttribute('data-fav-trip');
+                    const pIdx = parseInt(btn.getAttribute('data-fav-idx'), 10);
+                    if (tId && !Number.isNaN(pIdx)) {
+                        toggleFavorite(tId, pIdx);
+                    }
+                });
+            });
+
             container.querySelectorAll('[data-zoom-idx]').forEach((el) => {
                 el.addEventListener('click', (e) => {
                     e.stopPropagation();
@@ -3894,61 +4283,58 @@
         }
 
         function updateNavUI() {
-            const counter = document.getElementById('spreadCounter');
-            const sub = document.getElementById('readerSubtitle');
             const prevBtn = document.getElementById('prevPageBtn');
             const nextBtn = document.getElementById('nextPageBtn');
+            const counterEl = document.getElementById('spreadCounter');
+            const subtitleEl = document.getElementById('readerSubtitle');
+            const hintEl = document.getElementById('navHint');
 
             if (isMobileView()) {
-                const cur = currentMobileIdx + 1;
-                const total = pages.length;
-                if (counter) counter.textContent = `${cur} / ${total}`;
-                if (sub) sub.textContent = `Страница ${cur} из ${total}`;
                 if (prevBtn) prevBtn.disabled = currentMobileIdx <= 0;
-                if (nextBtn) nextBtn.disabled = currentMobileIdx >= total - 1;
+                if (nextBtn) nextBtn.disabled = currentMobileIdx >= pages.length - 1;
+                if (counterEl) counterEl.textContent = `${currentMobileIdx + 1} / ${pages.length}`;
+                if (subtitleEl) subtitleEl.textContent = `Страница ${currentMobileIdx + 1} из ${pages.length}`;
+                if (hintEl) hintEl.textContent = 'Свайп или оглавление';
             } else {
-                const cur = currentDesktopStep + 1;
-                const total = totalDesktopSteps;
-                if (counter) counter.textContent = `Разворот ${cur} из ${total}`;
+                if (prevBtn) prevBtn.disabled = currentDesktopStep <= 0;
+                if (nextBtn) nextBtn.disabled = currentDesktopStep >= totalDesktopSteps - 1;
+                if (counterEl) counterEl.textContent = `Разворот ${currentDesktopStep + 1} из ${totalDesktopSteps}`;
                 const leftNum = currentDesktopStep * 2 + 1;
                 const rightNum = Math.min(pages.length, leftNum + 1);
-                if (sub) sub.textContent = `Стр. ${leftNum}–${rightNum} из ${pages.length}`;
-                if (prevBtn) prevBtn.disabled = currentDesktopStep <= 0;
-                if (nextBtn) nextBtn.disabled = currentDesktopStep >= total - 1;
+                if (subtitleEl) subtitleEl.textContent = `Страницы ${leftNum}–${rightNum} из ${pages.length}`;
+                if (hintEl) hintEl.textContent = 'Стрелки ← / → или оглавление';
             }
         }
 
         function checkFinalPageMusic() {
-            const onFinal = isMobileView()
+            if (!currentTrip || finalMusicFaded) return;
+            const onLast = isMobileView()
                 ? currentMobileIdx >= pages.length - 1
                 : currentDesktopStep >= totalDesktopSteps - 1;
-
-            if (onFinal && !finalMusicFaded) {
+            if (onLast) {
                 finalMusicFaded = true;
-                if (audioEngine.isPlaying) {
-                    audioEngine.fadeOut(2000);
-                    showToast('🎵 Конец главы — музыка плавно стихла');
-                }
-                if (cinemaActive) {
-                    stopCinema();
-                }
+                audioEngine.fadeOut(2500);
+                showToast('🎵 Конец главы — музыка плавно стихла');
             }
         }
 
-        function openTrip(tripId) {
+        function openTrip(tripId, initialPageIdx = 0) {
             const trip = TRIPS_DATA.find((t) => t.id === tripId);
             if (!trip) return;
 
             currentTrip = trip;
             pages = buildPages(trip);
-            currentDesktopStep = 0;
-            currentMobileIdx = 0;
+            const safeStartIdx = Math.max(0, Math.min(pages.length - 1, initialPageIdx || 0));
+            currentMobileIdx = safeStartIdx;
+            currentDesktopStep = Math.floor(safeStartIdx / 2);
             finalMusicFaded = false;
 
             const titleEl = document.getElementById('readerTitle');
             if (titleEl) titleEl.textContent = `${trip.emoji} ${trip.title}`;
 
             buildDesktopSpreads();
+            currentDesktopStep = Math.min(totalDesktopSteps - 1, Math.floor(safeStartIdx / 2));
+            updateDesktopSheets();
             renderMobilePage();
             updateNavUI();
 
@@ -3956,6 +4342,9 @@
             if (reader) reader.classList.add('active');
             document.body.style.overflow = 'hidden';
 
+            setAtmosphereTheme(trip.id);
+            preloadAdjacentPhotos();
+            updateUrlHash();
             audioEngine.play(trip);
         }
 
@@ -3964,6 +4353,8 @@
             closeToc();
             closeLightbox();
             audioEngine.stopImmediate();
+            setAtmosphereTheme(null);
+            clearUrlHash();
             const reader = document.getElementById('readerView');
             if (reader) reader.classList.remove('active');
             document.body.style.overflow = '';
@@ -3986,6 +4377,8 @@
                 updateDesktopSheets();
             }
             updateNavUI();
+            preloadAdjacentPhotos();
+            updateUrlHash();
             checkFinalPageMusic();
             if (cinemaActive) scheduleNextCinemaStep();
         }
@@ -4006,6 +4399,8 @@
                 updateDesktopSheets();
             }
             updateNavUI();
+            preloadAdjacentPhotos();
+            updateUrlHash();
             if (cinemaActive) scheduleNextCinemaStep();
         }
 
@@ -4020,6 +4415,8 @@
             updateDesktopSheets();
             renderMobilePage(goingForward ? 'next' : 'prev');
             updateNavUI();
+            preloadAdjacentPhotos();
+            updateUrlHash();
             checkFinalPageMusic();
             if (cinemaActive) scheduleNextCinemaStep();
         }
@@ -4237,6 +4634,7 @@
             if (img && photo) img.src = photo.src;
             if (cap && photo) cap.textContent = photo.caption;
             if (cnt) cnt.textContent = `${lbCurrentPhotoIdx + 1} / ${currentTrip.photos.length}`;
+            syncVisibleHearts();
         }
 
         function lbNext() {
@@ -4260,6 +4658,129 @@
                 cinemaPausedForModal = false;
                 startCinema();
             }
+        }
+
+        // =====================================================================
+        // 10.5. СЛУЧАЙНОЕ ВОСПОМИНАНИЕ И ГАЛЕРЕЯ «ИЗБРАННОЕ»
+        // =====================================================================
+        function getAllPhotoEntries() {
+            const all = [];
+            TRIPS_DATA.forEach((trip) => {
+                trip.photos.forEach((photo, photoIdx) => {
+                    all.push({ trip, photo, photoIdx });
+                });
+            });
+            return all;
+        }
+
+        function showNextRandomMemory() {
+            const all = getAllPhotoEntries();
+            if (!all.length) return;
+            let picked = all[Math.floor(Math.random() * all.length)];
+            if (currentRandomItem && all.length > 1) {
+                let guard = 0;
+                while (picked.photo.src === currentRandomItem.photo.src && guard < 8) {
+                    picked = all[Math.floor(Math.random() * all.length)];
+                    guard++;
+                }
+            }
+            currentRandomItem = picked;
+
+            const badge = document.getElementById('randomAlbumBadge');
+            const img = document.getElementById('randomPhotoImg');
+            const cap = document.getElementById('randomPhotoCaption');
+            if (badge) badge.textContent = `${picked.trip.emoji} ${picked.trip.title} • кадр ${picked.photoIdx + 1}`;
+            if (img) img.src = picked.photo.src;
+            if (cap) cap.textContent = picked.photo.caption;
+            syncVisibleHearts();
+        }
+
+        function openRandomMemory() {
+            showNextRandomMemory();
+            const modal = document.getElementById('randomModal');
+            if (modal) modal.classList.add('active');
+        }
+
+        function closeRandomMemory() {
+            const modal = document.getElementById('randomModal');
+            if (modal) modal.classList.remove('active');
+        }
+
+        function renderFavoritesGrid() {
+            const grid = document.getElementById('favoritesGrid');
+            const sub = document.getElementById('favModalSubtitle');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            const items = [];
+            TRIPS_DATA.forEach((trip) => {
+                trip.photos.forEach((photo, photoIdx) => {
+                    if (isFavorite(trip.id, photoIdx)) {
+                        items.push({ trip, photo, photoIdx });
+                    }
+                });
+            });
+
+            if (sub) {
+                sub.textContent = items.length
+                    ? `Сохранено кадров: ${items.length} • нажмите на фото, чтобы открыть его в журнале`
+                    : 'Нажимайте на сердечко 🤍 на любых фото внутри альбомов';
+            }
+
+            if (!items.length) {
+                grid.innerHTML = `
+                    <div class="fav-empty-state">
+                        <div style="font-size: 40px;">🤍</div>
+                        <strong style="color:#fff; font-size:15px;">В избранном пока пусто</strong>
+                        <p style="max-width:320px; font-size:13px; line-height:1.5;">
+                            Откройте любой журнал или «Случайное воспоминание» и нажмите на сердечко, чтобы собрать здесь самые тёплые кадры.
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            items.forEach(({ trip, photo, photoIdx }) => {
+                const card = document.createElement('div');
+                card.className = 'toc-card';
+                card.setAttribute('role', 'button');
+                card.setAttribute('tabindex', '0');
+                card.innerHTML = `
+                    <div class="toc-thumb">
+                        <img src="${photo.src}" alt="${escapeHtml(photo.caption)}" loading="lazy" onerror="this.style.display='none'">
+                        <span class="toc-page-badge">${trip.emoji} ${escapeHtml(trip.title)}</span>
+                        <button type="button" class="fav-remove-btn" title="Убрать из избранного">✕</button>
+                    </div>
+                    <div class="toc-caption">${escapeHtml(photo.caption)}</div>
+                `;
+
+                const removeBtn = card.querySelector('.fav-remove-btn');
+                if (removeBtn) {
+                    removeBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        toggleFavorite(trip.id, photoIdx);
+                        renderFavoritesGrid();
+                    });
+                }
+
+                card.addEventListener('click', () => {
+                    closeFavoritesModal();
+                    openTrip(trip.id, photoIdx + 1); // +1 т.к. 0 — титульная страница
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        function openFavoritesModal() {
+            renderFavoritesGrid();
+            const modal = document.getElementById('favoritesModal');
+            if (modal) modal.classList.add('active');
+        }
+
+        function closeFavoritesModal() {
+            const modal = document.getElementById('favoritesModal');
+            if (modal) modal.classList.remove('active');
         }
 
         // =====================================================================
@@ -4414,17 +4935,63 @@
             const lbClose = document.getElementById('lbCloseBtn');
             const lbPrevBtn = document.getElementById('lbPrevBtn');
             const lbNextBtn = document.getElementById('lbNextBtn');
+            const lbFavBtn = document.getElementById('lbFavBtn');
+            const lbShareBtn = document.getElementById('lbShareBtn');
             const lb = document.getElementById('lightbox');
+            const sharePageBtn = document.getElementById('sharePageBtn');
+            const randomMemoryBtn = document.getElementById('randomMemoryBtn');
+            const randomCloseBtn = document.getElementById('randomCloseBtn');
+            const randomAnotherBtn = document.getElementById('randomAnotherBtn');
+            const randomOpenJournalBtn = document.getElementById('randomOpenJournalBtn');
+            const randomFavBtn = document.getElementById('randomFavBtn');
+            const randomModal = document.getElementById('randomModal');
+            const favoritesOpenBtn = document.getElementById('favoritesOpenBtn');
+            const favCloseBtn = document.getElementById('favCloseBtn');
+            const favoritesModal = document.getElementById('favoritesModal');
 
             if (backBtn) backBtn.addEventListener('click', closeTrip);
             if (prevBtn) prevBtn.addEventListener('click', goPrev);
             if (nextBtn) nextBtn.addEventListener('click', goNext);
             if (spreadInd) spreadInd.addEventListener('click', openToc);
             if (tocBtn) tocBtn.addEventListener('click', openToc);
+            if (sharePageBtn) sharePageBtn.addEventListener('click', () => copyCurrentShareLink());
             if (tocClose) tocClose.addEventListener('click', () => closeToc(true));
             if (tocModal) {
                 tocModal.addEventListener('click', (e) => {
                     if (e.target === tocModal) closeToc(true);
+                });
+            }
+
+            if (randomMemoryBtn) randomMemoryBtn.addEventListener('click', openRandomMemory);
+            if (randomCloseBtn) randomCloseBtn.addEventListener('click', closeRandomMemory);
+            if (randomAnotherBtn) randomAnotherBtn.addEventListener('click', showNextRandomMemory);
+            if (randomFavBtn) {
+                randomFavBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (currentRandomItem) {
+                        toggleFavorite(currentRandomItem.trip.id, currentRandomItem.photoIdx);
+                    }
+                });
+            }
+            if (randomOpenJournalBtn) {
+                randomOpenJournalBtn.addEventListener('click', () => {
+                    if (!currentRandomItem) return;
+                    const { trip, photoIdx } = currentRandomItem;
+                    closeRandomMemory();
+                    openTrip(trip.id, photoIdx + 1);
+                });
+            }
+            if (randomModal) {
+                randomModal.addEventListener('click', (e) => {
+                    if (e.target === randomModal) closeRandomMemory();
+                });
+            }
+
+            if (favoritesOpenBtn) favoritesOpenBtn.addEventListener('click', openFavoritesModal);
+            if (favCloseBtn) favCloseBtn.addEventListener('click', closeFavoritesModal);
+            if (favoritesModal) {
+                favoritesModal.addEventListener('click', (e) => {
+                    if (e.target === favoritesModal) closeFavoritesModal();
                 });
             }
 
@@ -4447,6 +5014,18 @@
             if (lbClose) lbClose.addEventListener('click', closeLightbox);
             if (lbPrevBtn) lbPrevBtn.addEventListener('click', (e) => { e.stopPropagation(); lbPrev(); });
             if (lbNextBtn) lbNextBtn.addEventListener('click', (e) => { e.stopPropagation(); lbNext(); });
+            if (lbFavBtn) {
+                lbFavBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (currentTrip) toggleFavorite(currentTrip.id, lbCurrentPhotoIdx);
+                });
+            }
+            if (lbShareBtn) {
+                lbShareBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (currentTrip) copyCurrentShareLink(currentTrip.id, lbCurrentPhotoIdx + 2);
+                });
+            }
             if (lb) {
                 lb.addEventListener('click', (e) => {
                     if (e.target === lb || e.target.id === 'lbTouchArea') closeLightbox();
@@ -4507,6 +5086,18 @@
                     return;
                 }
 
+                const randomModalEl = document.getElementById('randomModal');
+                if (randomModalEl && randomModalEl.classList.contains('active')) {
+                    if (e.key === 'Escape') closeRandomMemory();
+                    return;
+                }
+
+                const favModalEl = document.getElementById('favoritesModal');
+                if (favModalEl && favModalEl.classList.contains('active')) {
+                    if (e.key === 'Escape') closeFavoritesModal();
+                    return;
+                }
+
                 if (lbOpen) {
                     if (e.key === 'Escape') closeLightbox();
                     else if (e.key === 'ArrowRight') lbNext();
@@ -4540,15 +5131,21 @@
                 renderMobilePage();
                 updateNavUI();
             });
+
+            window.addEventListener('hashchange', () => {
+                if (window.location.hash) openFromHash();
+            });
         }
 
         window.onload = function () {
+            loadFavorites();
             initStarfield();
             updateTogetherCounter();
             renderShelf();
             initTravelMap();
             initPWA();
             bindGlobalEvents();
+            openFromHash();
         };
     </script>
 </body>
