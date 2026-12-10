@@ -1440,7 +1440,7 @@
         .book-scene {
             perspective: 2200px;
             width: 100%;
-            max-width: 1140px;
+            max-width: 1240px;
             flex: 1;
             min-height: 0;
             display: flex;
@@ -1451,7 +1451,7 @@
         .book-stage {
             position: relative;
             width: 100%;
-            height: min(650px, 100%);
+            height: min(740px, 100%);
             transform-style: preserve-3d;
         }
 
@@ -1587,7 +1587,11 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: 20px 22px 12px;
+            padding: 14px 16px 10px;
+        }
+
+        @media (max-width: 900px) {
+            .page-inner { padding: 12px 10px 8px; }
         }
 
         @media (max-width: 900px) {
@@ -1687,7 +1691,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
+            gap: 8px;
             overflow: hidden;
         }
 
@@ -1698,7 +1702,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 12px 8px 4px;
+            padding: 10px 4px 2px;
             overflow: visible;
         }
 
@@ -1708,11 +1712,11 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            max-width: 94%;
+            max-width: 97%;
             max-height: 100%;
             min-height: 0;
             background: #f8f6f0;
-            padding: 10px 10px 14px;
+            padding: 8px 8px 11px;
             border-radius: 5px;
             box-shadow: 0 14px 32px rgba(0, 0, 0, 0.58);
             cursor: zoom-in;
@@ -1743,7 +1747,7 @@
             width: auto;
             height: auto;
             max-width: 100%;
-            max-height: min(390px, 50vh);
+            max-height: min(510px, 60vh);
             object-fit: contain;
             border-radius: 2px;
         }
@@ -1792,9 +1796,29 @@
 
         @media (max-width: 900px) {
             .frame-polaroid {
-                padding: 8px 8px 12px;
-                max-width: 96%;
+                padding: 7px 7px 10px;
+                max-width: 98%;
             }
+            .frame-polaroid img {
+                max-height: 58dvh;
+            }
+        }
+
+        /* Подпись под фото */
+        .photo-caption-box {
+            flex-shrink: 0;
+            width: 100%;
+            max-width: 460px;
+            text-align: center;
+            padding: 7px 12px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(245, 208, 122, 0.22);
+            color: #fff6e0;
+            font-family: 'Caveat', cursive;
+            font-size: 1.28rem;
+            line-height: 1.24;
+        }
             .frame-polaroid img {
                 max-height: 48dvh;
             }
@@ -1973,7 +1997,7 @@
             .reader-main { padding: 6px 14px calc(8px + var(--safe-bottom)); gap: 6px; }
             .page-inner { padding: 8px 14px 6px; }
             .frame-polaroid { padding: 6px 6px 8px; }
-            .frame-polaroid img { max-height: 46dvh; }
+            .frame-polaroid img { max-height: 54dvh; }
             .photo-caption-box { padding: 5px 10px; font-size: 1.05rem; }
             .tap-zoom-hint { display: none; }
             .reader-nav button { min-height: 34px; padding: 6px 12px; }
@@ -2575,7 +2599,7 @@
         .random-polaroid img {
             display: block;
             max-width: 100%;
-            max-height: 44dvh;
+            max-height: 52dvh;
             width: auto;
             height: auto;
             object-fit: contain;
@@ -2856,7 +2880,7 @@
         </main>
 
         <footer class="site-footer">
-            <div>Сделано с любовью для нашей семьи • 4 альбома + глава 2027 • 99 живых фотографий</div>
+            <div>Сделано с любовью для нашей семьи • 4 альбома + глава 2027 • 101 живая фотография</div>
             <div class="footer-install-wrap">
                 <button id="pwaInstallBtn" class="btn-pwa-install" type="button">
                     <span>📲</span>
@@ -3010,7 +3034,7 @@
             <div class="toc-header">
                 <div class="toc-header-info">
                     <h3 id="randomModalTitle">🎲 Случайное воспоминание</h3>
-                    <span>Один из 99 тёплых кадров нашей истории</span>
+                    <span>Один из 101 тёплого кадра нашей истории</span>
                 </div>
                 <button class="lb-close" id="randomCloseBtn" title="Закрыть (Esc)">✕</button>
             </div>
@@ -3071,7 +3095,7 @@
     <script>
         /**
          * =====================================================================
-         * ГЛАВНАЯ БАЗА ДАННЫХ АЛЬБОМОВ (TRIPS_DATA) — РОВНО 99 ФОТОГРАФИЙ
+         * ГЛАВНАЯ БАЗА ДАННЫХ АЛЬБОМОВ (TRIPS_DATA) — РОВНО 101 ФОТОГРАФИЯ
          * =====================================================================
          * Удалены по запросу: spb/17.jpg, sukko/10.jpg, sukko/12.jpg, all/18.jpg.
          */
@@ -3089,27 +3113,28 @@
                 audioSrc: 'audio/spb.mp3',
                 synthTheme: 'spb',
                 trackTitle: 'Вечерний Питер (Неоклассика)',
-                quote: 'Город, в котором даже в прохладный день тепло от наших улыбок',
+                quote: 'Морозный воздух, тёплые объятия и огни Петербурга, которые согревают сильнее пледа',
                 photos: [
-                    { src: 'images/spb/1.jpg', caption: 'Первые мгновения в Санкт-Петербурге — настроение настоящего приключения' },
-                    { src: 'images/spb/2.jpg', caption: 'Прогулка по знаковым улочкам и любимые виды Северной столицы' },
-                    { src: 'images/spb/3.jpg', caption: 'Атмосфера питерской архитектуры, в которую невозможно не влюбиться' },
-                    { src: 'images/spb/4.jpg', caption: 'Тёплые улыбки и счастливые глаза среди величественных фасадов' },
-                    { src: 'images/spb/5.jpg', caption: 'Остановка ради красивого кадра и пары минут тихого восторга' },
-                    { src: 'images/spb/6.jpg', caption: 'Вместе открываем новые уголки города, полные уюта и истории' },
-                    { src: 'images/spb/7.jpg', caption: 'Момент, который хочется сохранить в памяти навсегда' },
-                    { src: 'images/spb/8.jpg', caption: 'Лёгкость, смех и особенный ритм петербургского дня' },
-                    { src: 'images/spb/9.jpg', caption: 'Незабываемые эмоции — когда каждый шаг приносит радость' },
-                    { src: 'images/spb/10.jpg', caption: 'Питер умеет удивлять: каждый поворот как открытка' },
-                    { src: 'images/spb/11.jpg', caption: 'Тепло наших объятий сильнее любого северного ветра' },
-                    { src: 'images/spb/12.jpg', caption: 'Яркие краски и искренние улыбки на память о поездке' },
-                    { src: 'images/spb/13.jpg', caption: 'Неспешная прогулка, когда никуда не хочется торопиться' },
-                    { src: 'images/spb/14.jpg', caption: 'Уютная пауза, чтобы насладиться моментом и друг другом' },
-                    { src: 'images/spb/15.jpg', caption: 'Огни города отражаются в глазах — настоящая магия вечера' },
-                    { src: 'images/spb/16.jpg', caption: 'Ещё одна прекрасная страница нашего питерского дневника' },
-                    { src: 'images/spb/18.jpg', caption: 'Счастливые минуты, которые согревают даже спустя время' },
-                    { src: 'images/spb/19.jpg', caption: 'Красота вокруг и гармония внутри — идеальное сочетание' },
-                    { src: 'images/spb/20.jpg', caption: 'До новых встреч, Петербург — ты навсегда в нашем сердце' },
+                    { src: 'images/spb/1.jpg', caption: 'Уютный питерский вечер при свечах — идеальное начало нашего путешествия' },
+                    { src: 'images/spb/2.jpg', caption: 'Яркие краски, улыбки и атмосфера культурной столицы' },
+                    { src: 'images/spb/3.jpg', caption: 'Киношный кадр в мягкой игре света и вечерних теней' },
+                    { src: 'images/spb/4.jpg', caption: 'Неспешная прогулка среди музейных залов и старинной архитектуры' },
+                    { src: 'images/spb/5.jpg', caption: 'Атмосферный коридор отеля — будто сцена из любимого фильма' },
+                    { src: 'images/spb/6.jpg', caption: 'Тёплые объятия перед выходом на прогулку по Невскому проспекту' },
+                    { src: 'images/spb/7.jpg', caption: 'Счастливые моменты вдвоём в самом сердце Санкт-Петербурга' },
+                    { src: 'images/spb/8.jpg', caption: 'Среди изумрудной зелени и мягкого света — как в сказочном саду' },
+                    { src: 'images/spb/9.jpg', caption: 'Магия в деталях: любуемся красотой и ловим каждый кадр' },
+                    { src: 'images/spb/10.jpg', caption: 'Греем ладошки у живого огня под сиянием зимних гирлянд' },
+                    { src: 'images/spb/11.jpg', caption: 'Вечерняя прогулка среди заснеженных деревьев и разноцветных огней' },
+                    { src: 'images/spb/12.jpg', caption: 'Наше зимнее селфи на фоне волшебной подсветки и морозного неба' },
+                    { src: 'images/spb/13.jpg', caption: 'Из зимнего мороза — прямо к ярким рыбкам в тёплый океанариум' },
+                    { src: 'images/spb/14.jpg', caption: 'Уютная пауза у огня после долгой прогулки по набережным и мостам' },
+                    { src: 'images/spb/15.jpg', caption: 'Светящийся тоннель и отличное настроение — впереди весёлый спуск!' },
+                    { src: 'images/spb/16.jpg', caption: 'Вечер на заснеженном склоне под светом прожекторов' },
+                    /* images/spb/17.jpg удалён */
+                    { src: 'images/spb/18.jpg', caption: 'Счастливые и румяные после активного зимнего катания' },
+                    { src: 'images/spb/19.jpg', caption: 'Романтичный силуэт вдвоём у изумрудного аквариума с медузами' },
+                    { src: 'images/spb/20.jpg', caption: 'Тёплый семейный вечер за общим столом — делимся впечатлениями о Питере' },
                     { src: 'images/spb/21.jpg', caption: 'В волшебном зелёном зале со светящимся кольцом и мягким мхом' },
                     { src: 'images/spb/22.jpg', caption: 'В галерее современного искусства — улыбка среди необычных скульптур' },
                     { src: 'images/spb/23.jpg', caption: 'Вечерние коктейли со льдом — тост за прекрасный день в Питере' }
@@ -3124,28 +3149,30 @@
                 atmosphere: 'sparks',
                 accent: '#fb923c',
                 glowColor: 'rgba(251, 146, 60, 0.45)',
-                cover: 'images/sukko/1.jpg',
+                cover: 'images/sukko/13.jpg',
                 audioSrc: 'audio/sukko.mp3',
                 synthTheme: 'sukko',
                 trackTitle: 'Золотой закат в Сукко (Акустика)',
-                quote: 'Солнце, шум волн и бесконечное лето в каждом кадре',
+                quote: 'Солёный ветер, золотые закаты и счастье, которое пахнет морем',
                 photos: [
-                    { src: 'images/sukko/1.jpg', caption: 'Добро пожаловать в Сукко — впереди дни, полные солнца и моря' },
-                    { src: 'images/sukko/2.jpg', caption: 'Чистый горный воздух и первые впечатления от южного отдыха' },
-                    { src: 'images/sukko/3.jpg', caption: 'Улыбки под ярким южным солнцем — отпуск в самом разгаре' },
-                    { src: 'images/sukko/4.jpg', caption: 'Тёплая вода, лёгкий бриз и ощущение полной свободы' },
-                    { src: 'images/sukko/5.jpg', caption: 'Каждый день здесь похож на маленькую солнечную сказку' },
-                    { src: 'images/sukko/6.jpg', caption: 'Живые эмоции, смех и беззаботное летнее настроение' },
-                    { src: 'images/sukko/7.jpg', caption: 'Пейзажи, от которых захватывает дух — море и зелёные склоны' },
-                    { src: 'images/sukko/8.jpg', caption: 'Время замедляется, когда мы просто отдыхаем всей семьёй' },
-                    { src: 'images/sukko/9.jpg', caption: 'Яркий день, наполненный теплом, светом и радостью' },
-                    { src: 'images/sukko/11.jpg', caption: 'Счастливые кадры, которые пахнут морем и летом' },
-                    { src: 'images/sukko/13.jpg', caption: 'Золотые лучи заката окрашивают небо и воду в мягкие тона' },
-                    { src: 'images/sukko/14.jpg', caption: 'Вечерняя прогулка у берега под мерный шёпот волн' },
-                    { src: 'images/sukko/15.jpg', caption: 'Тепло южного вечера и самые искренние улыбки' },
-                    { src: 'images/sukko/16.jpg', caption: 'Мгновения, ради которых хочется возвращаться к морю снова и снова' },
-                    { src: 'images/sukko/17.jpg', caption: 'Когда рядом самые близкие — любой день становится праздником' },
-                    { src: 'images/sukko/18.jpg', caption: 'Последние лучи солнца и тихое счастье у кромки воды' },
+                    { src: 'images/sukko/1.jpg', caption: 'Первые лучи южного солнца и счастливые мы на пляже' },
+                    { src: 'images/sukko/2.jpg', caption: 'Стильный летний дуэт на фоне бескрайнего Чёрного моря' },
+                    { src: 'images/sukko/3.jpg', caption: 'Тёплый морской бриз, галечный берег и идеальный загар' },
+                    { src: 'images/sukko/4.jpg', caption: 'Закатная панорама побережья и вечерние огни парка аттракционов с высоты' },
+                    { src: 'images/sukko/5.jpg', caption: 'Ловим волны и наслаждаемся тёплой водой прямо в море' },
+                    { src: 'images/sukko/6.jpg', caption: 'На диком скалистом берегу: море, солнце и мы вдвоём' },
+                    { src: 'images/sukko/7.jpg', caption: 'Солёные брызги, солнечные улыбки и бесконечное синее небо' },
+                    { src: 'images/sukko/8.jpg', caption: 'Самый тёплый семейный момент: крепкие объятия прямо в морской воде' },
+                    { src: 'images/sukko/9.jpg', caption: 'Южная ночь на галечном пляже: звёздное небо, свеча и дымный кальян у самой воды' },
+                    /* images/sukko/10.jpg удалён */
+                    { src: 'images/sukko/11.jpg', caption: 'Нежный вечерний образ на прогулке по набережной среди ярких южных декораций' },
+                    /* images/sukko/12.jpg удалён */
+                    { src: 'images/sukko/13.jpg', caption: 'Романтика на закате у самой воды: тонкий месяц в небе, тихий прибой и только мы вдвоём' },
+                    { src: 'images/sukko/14.jpg', caption: 'Море пены, музыки и настоящего летнего драйва на пенной вечеринке' },
+                    { src: 'images/sukko/15.jpg', caption: 'Вечерний чилл в неоновых огнях пляжного лаунжа под вывеской «Лето»' },
+                    { src: 'images/sukko/16.jpg', caption: 'Объятия на берегу Чёрного моря под ярким южным солнцем' },
+                    { src: 'images/sukko/17.jpg', caption: 'Идеальный отпускной ритм: шезлонги, бассейн и вид на зелёные горы' },
+                    { src: 'images/sukko/18.jpg', caption: 'Прогулка на лодке по знаменитому Кипарисовому озеру' },
                     { src: 'images/sukko/19.jpg', caption: 'Глаза в глаза на закатном пляже под тонким месяцем и шум волн' },
                     { src: 'images/sukko/20.jpg', caption: 'Вместе смотрим в бирюзовую даль — впереди ещё столько путешествий' },
                     { src: 'images/sukko/22_2.jpg', caption: 'В окружении пушистых ушастых друзей — море нежности и смеха' },
@@ -3163,32 +3190,34 @@
                 atmosphere: 'bubbles',
                 accent: '#2dd4bf',
                 glowColor: 'rgba(45, 212, 191, 0.45)',
-                cover: 'images/volna/1.jpg',
+                cover: 'images/volna/8.jpg',
                 audioSrc: 'audio/volna.mp3',
                 synthTheme: 'volna',
                 trackTitle: 'Морской бриз Volna (Лаунж)',
-                quote: 'Бирюзовая вода, мягкий бриз и абсолютная гармония',
+                quote: 'Бирюзовая вода, аромат сосен и дни, которые хочется поставить на паузу',
                 photos: [
-                    { src: 'images/volna/1.jpg', caption: 'Приезд в Volna Sea Village — место, где начинается настоящий отдых' },
-                    { src: 'images/volna/2.jpg', caption: 'Уютная территория, зелень и ощущение курортной сказки' },
-                    { src: 'images/volna/3.jpg', caption: 'Солнечное утро и предвкушение прекрасного дня у моря' },
-                    { src: 'images/volna/4.jpg', caption: 'Бирюзовые переливы воды и безмятежное настроение' },
-                    { src: 'images/volna/5.jpg', caption: 'Тёплые кадры, наполненные светом и счастливым смехом' },
-                    { src: 'images/volna/6.jpg', caption: 'Лёгкость, уют и море улыбок в каждом мгновении' },
-                    { src: 'images/volna/7.jpg', caption: 'Идеальный баланс спокойствия и ярких впечатлений' },
-                    { src: 'images/volna/8.jpg', caption: 'Отдых, который заряжает энергией на весь год вперёд' },
-                    { src: 'images/volna/9.jpg', caption: 'Красивые детали вокруг и счастье быть вместе' },
-                    { src: 'images/volna/10.jpg', caption: 'Солнечный день, который не хочется отпускать' },
-                    { src: 'images/volna/11.jpg', caption: 'Ласковый бриз, тёплые взгляды и живые эмоции' },
-                    { src: 'images/volna/12.jpg', caption: 'Каждое фото здесь дышит летом и беззаботностью' },
-                    { src: 'images/volna/13.jpg', caption: 'Маленькие радости большого семейного путешествия' },
-                    { src: 'images/volna/14.jpg', caption: 'Вечерние огни и особенный уют у самого побережья' },
-                    { src: 'images/volna/15.jpg', caption: 'Мягкий свет заката делает этот момент ещё теплее' },
-                    { src: 'images/volna/16.jpg', caption: 'Тёплая атмосфера и самые дорогие люди рядом' },
-                    { src: 'images/volna/17.jpg', caption: 'Улыбки, которые хочется пересматривать снова и снова' },
-                    { src: 'images/volna/18.jpg', caption: 'Когда отдых удался на все сто процентов' },
-                    { src: 'images/volna/19.jpg', caption: 'Незабываемый финал солнечного дня у моря' },
-                    { src: 'images/volna/20.jpg', caption: 'Volna Sea Village — тёплая глава, к которой приятно возвращаться' }
+                    { src: 'images/volna/1.jpg', caption: 'Вся семья в сборе: браслеты Volna Sea Village на руках — отпуск официально начался!' },
+                    { src: 'images/volna/2.jpg', caption: 'Спрятались за кепкой для поцелуя среди сосен и плетёных зонтиков у бассейна' },
+                    { src: 'images/volna/3.jpg', caption: 'Тёплый южный вечер: тишина, шезлонги и завораживающая голубая подсветка воды' },
+                    { src: 'images/volna/4.jpg', caption: 'Доброе курортное утро и наш невероятный вид на длинный лазурный бассейн прямо с балкона' },
+                    { src: 'images/volna/5.jpg', caption: 'Солнечный поцелуй под соломенным зонтиком в уютном голубом халате' },
+                    { src: 'images/volna/6.jpg', caption: 'Вечерний перерыв у теннисного корта: спорт, прохлада южной ночи и ракетка наготове' },
+                    { src: 'images/volna/7.jpg', caption: 'Солнечный портрет в тени сосен на балконе с видом на лазурную воду' },
+                    { src: 'images/volna/8.jpg', caption: 'Нежный поцелуй у самого края бирюзового бассейна' },
+                    { src: 'images/volna/9.jpg', caption: 'Рука в руке: морские браслеты из ракушек и тёплые прикосновения на память об отпуске' },
+                    { src: 'images/volna/10.jpg', caption: 'Освежающий заплыв и наш счастливый портрет прямо в прохладной воде' },
+                    { src: 'images/volna/11.jpg', caption: 'Нежный солнечный портрет у самой кромки бирюзовой воды' },
+                    { src: 'images/volna/12.jpg', caption: 'Неспешный отдых в плетёном кресле у лаунж-бара под тенью высоких сосен' },
+                    { src: 'images/volna/13.jpg', caption: 'Водная прогулка на лодке среди величественных кипарисов' },
+                    { src: 'images/volna/14.jpg', caption: 'Атмосферный минимализм отеля: белые арки, зелень и стиль в каждой детали' },
+                    { src: 'images/volna/15.jpg', caption: 'Полный релакс на дизайнерском шезлонге прямо в прохладной воде бассейна' },
+                    { src: 'images/volna/16.jpg', caption: 'Вкусное курортное утро: свежие вафли, фрукты и неспешный завтрак всей семьёй' },
+                    { src: 'images/volna/17.jpg', caption: 'Тишина золотого заката на берегу моря' },
+                    { src: 'images/volna/18.jpg', caption: 'Гейм, сет, любовь: поцелуй за теннисными ракетками на вечернем корте' },
+                    { src: 'images/volna/19.jpg', caption: 'Самое спокойное место на свете — под чистым южным небом на твоём плече' },
+                    { src: 'images/volna/20.jpg', caption: 'Спускаемся по уютной лестнице среди бамбука прямиком к лазурному бассейну' },
+                    { src: 'images/volna/21.jpg', caption: 'Сказочный оазис: бирюзовая вода, белые виллы и высокие сосны вокруг' },
+                    { src: 'images/volna/22.jpg', caption: 'Деревянная дорожка к морю, гирлянды и бесконечный песчаный пляж — до новых встреч, Volna!' }
                 ]
             },
             {
@@ -3200,30 +3229,31 @@
                 atmosphere: 'stardust',
                 accent: '#e879f9',
                 glowColor: 'rgba(232, 121, 249, 0.45)',
-                cover: 'images/all/1.jpg',
+                cover: 'images/all/6.jpg',
                 audioSrc: 'audio/all.mp3',
                 synthTheme: 'all',
                 trackTitle: 'Наши звёздные моменты (Мелодия)',
-                quote: 'Главное счастье — не место на карте, а то, что мы вместе',
+                quote: 'Счастье — это не только большие поездки, но и каждый вечер, проведённый вместе',
                 photos: [
-                    { src: 'images/all/1.jpg', caption: 'Те самые моменты, из которых складывается наше счастье' },
-                    { src: 'images/all/2.jpg', caption: 'Искренние улыбки и тепло, которое всегда рядом' },
-                    { src: 'images/all/3.jpg', caption: 'Обычный день становится особенным, когда мы вместе' },
-                    { src: 'images/all/4.jpg', caption: 'Живые эмоции без фильтров — только настоящая радость' },
-                    { src: 'images/all/5.jpg', caption: 'Любимые взгляды, в которых отражается забота и нежность' },
-                    { src: 'images/all/6.jpg', caption: 'Кадр, который мгновенно поднимает настроение' },
-                    { src: 'images/all/7.jpg', caption: 'Наша маленькая вселенная тепла и взаимопонимания' },
-                    { src: 'images/all/8.jpg', caption: 'Смех, лёгкость и самые дорогие минуты вдвоём и всей семьёй' },
-                    { src: 'images/all/9.jpg', caption: 'Воспоминание, которое греет в любую погоду' },
-                    { src: 'images/all/10.jpg', caption: 'Каждая встреча и прогулка оставляют свой светлый след' },
-                    { src: 'images/all/11.jpg', caption: 'Когда слова не нужны — всё понятно по глазам' },
-                    { src: 'images/all/12.jpg', caption: 'Яркие краски наших будней и праздников' },
-                    { src: 'images/all/13.jpg', caption: 'Уют, смех и то самое чувство, что ты на своём месте' },
-                    { src: 'images/all/14.jpg', caption: 'Ещё один тёплый кадр в нашу большую копилку памяти' },
-                    { src: 'images/all/15.jpg', caption: 'Мгновение, которое хочется поставить на паузу' },
-                    { src: 'images/all/16.jpg', caption: 'Счастье в простых вещах и тёплых объятиях' },
-                    { src: 'images/all/17.jpg', caption: 'Вместе нам по плечу любые дороги и мечты' },
-                    { src: 'images/all/19.jpg', caption: 'Красивые моменты нашей истории, написанной с любовью' },
+                    { src: 'images/all/1.jpg', caption: 'Тёплое семейное селфи и самые крепкие объятия' },
+                    { src: 'images/all/2.jpg', caption: 'Ночная дорога, огни города за стеклом и своя атмосфера в салоне' },
+                    { src: 'images/all/3.jpg', caption: 'Полный экипаж в сборе: весёлая семейная поездка начинается' },
+                    { src: 'images/all/4.jpg', caption: 'Уютный шопинг и самая милая пушистая шапка с ушками' },
+                    { src: 'images/all/5.jpg', caption: 'Нежный момент вдвоём посреди вечерней суеты' },
+                    { src: 'images/all/6.jpg', caption: 'Нарядный выход в свет и тёплое селфи на парадной лестнице' },
+                    { src: 'images/all/7.jpg', caption: 'Эффектный вечерний кадр в тёплом домашнем свете' },
+                    { src: 'images/all/8.jpg', caption: 'Секретный поцелуй за воздушными шарами у новогодней ёлки' },
+                    { src: 'images/all/9.jpg', caption: 'Идеальное свидание в кино: попкорн, кола и рука в руке' },
+                    { src: 'images/all/10.jpg', caption: 'Заняли лучшие места в зале — сейчас погаснет свет' },
+                    { src: 'images/all/11.jpg', caption: 'Уютный ужин при свечах и твоя рука в моей' },
+                    { src: 'images/all/12.jpg', caption: 'Праздничное настроение, воздушные шары и пушистая новогодняя ёлка' },
+                    { src: 'images/all/13.jpg', caption: 'Тёплый вечер вдвоём под мягким светом геометричной лампы' },
+                    { src: 'images/all/14.jpg', caption: 'Огромный букет нежных роз — самый красивый повод улыбнуться' },
+                    { src: 'images/all/15.jpg', caption: 'Семейная «тихая охота» в сосновом лесу: собираем лисички в корзинку!' },
+                    { src: 'images/all/16.jpg', caption: 'Тёплый вечер вдвоём в уютном ресторане' },
+                    { src: 'images/all/17.jpg', caption: 'Свечи, хрустальные бокалы и тихая романтика вечера' },
+                    /* images/all/18.jpg удалён */
+                    { src: 'images/all/19.jpg', caption: 'Поцелуй на скорости 113 км/ч — самый романтичный кадр с трассы М-4 Дон!' },
                     { src: 'images/all/20.jpg', caption: 'Стильный медвежонок на роликах — солнечная прогулка и отличное настроение' },
                     { src: 'images/all/21.jpg', caption: 'Уютный семейный вечер в обнимку и вкусняшка перед сном' },
                     { src: 'images/all/22.jpg', caption: 'Самый милый пассажир с розовым бантиком готов к поездке' },
@@ -3612,6 +3642,7 @@
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
             let stars = [];
+            let shootingStars = [];
             let width = 0;
             let height = 0;
 
@@ -3623,7 +3654,7 @@
                 canvas.height = Math.floor(height * dpr);
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-                const count = Math.min(180, Math.max(70, Math.floor((width * height) / 9500)));
+                const count = Math.min(200, Math.max(80, Math.floor((width * height) / 8500)));
                 stars = Array.from({ length: count }, () => ({
                     x: Math.random() * width,
                     y: Math.random() * height,
@@ -3635,8 +3666,20 @@
                 }));
             }
 
+            function spawnShootingStar() {
+                shootingStars.push({
+                    x: Math.random() * width * 0.8 + width * 0.1,
+                    y: Math.random() * height * 0.35,
+                    len: Math.random() * 90 + 65,
+                    speed: Math.random() * 9 + 10,
+                    angle: (Math.PI / 4) + (Math.random() * 0.24 - 0.12),
+                    alpha: 1
+                });
+            }
+
             function animate() {
                 ctx.clearRect(0, 0, width, height);
+
                 for (const s of stars) {
                     s.phase += s.speed;
                     const a = Math.max(0.12, s.alpha + Math.sin(s.phase) * 0.32);
@@ -3645,7 +3688,46 @@
                     ctx.beginPath();
                     ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
                     ctx.fill();
+
+                    if (s.r > 1.3) {
+                        ctx.globalAlpha = a * 0.18;
+                        ctx.beginPath();
+                        ctx.arc(s.x, s.y, s.r * 2.6, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
                 }
+
+                // Падающие звёзды
+                if (Math.random() < 0.006 && shootingStars.length < 2) {
+                    spawnShootingStar();
+                }
+
+                for (let i = shootingStars.length - 1; i >= 0; i--) {
+                    const st = shootingStars[i];
+                    const endX = st.x - Math.cos(st.angle) * st.len;
+                    const endY = st.y - Math.sin(st.angle) * st.len;
+                    const grad = ctx.createLinearGradient(st.x, st.y, endX, endY);
+                    grad.addColorStop(0, `rgba(255, 255, 255, ${st.alpha})`);
+                    grad.addColorStop(0.4, `rgba(165, 243, 252, ${st.alpha * 0.6})`);
+                    grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+                    ctx.globalAlpha = 1;
+                    ctx.strokeStyle = grad;
+                    ctx.lineWidth = 1.8;
+                    ctx.beginPath();
+                    ctx.moveTo(st.x, st.y);
+                    ctx.lineTo(endX, endY);
+                    ctx.stroke();
+
+                    st.x += Math.cos(st.angle) * st.speed;
+                    st.y += Math.sin(st.angle) * st.speed;
+                    st.alpha -= 0.017;
+
+                    if (st.alpha <= 0 || st.x > width + 100 || st.y > height + 100) {
+                        shootingStars.splice(i, 1);
+                    }
+                }
+
                 ctx.globalAlpha = 1;
                 requestAnimationFrame(animate);
             }
@@ -4396,19 +4478,13 @@
         function goNext() {
             if (!state.trip) return;
             if (state.isMobile) {
-                if (state.currentMobilePage < state.pages.length - 1) {
-                    state.currentMobilePage++;
-                } else {
-                    state.currentMobilePage = 0; // Круговое листание
-                }
+                if (state.currentMobilePage >= state.pages.length - 1) return;
+                state.currentMobilePage++;
                 state.currentSpread = Math.floor(state.currentMobilePage / 2);
                 renderMobilePage('next');
             } else {
-                if (state.currentSpread < state.totalSpreads - 1) {
-                    state.currentSpread++;
-                } else {
-                    state.currentSpread = 0; // Круговое листание
-                }
+                if (state.currentSpread >= state.totalSpreads - 1) return;
+                state.currentSpread++;
                 state.currentMobilePage = Math.min(state.pages.length - 1, state.currentSpread * 2);
                 updateDesktopSheetsZIndex();
             }
@@ -4423,19 +4499,13 @@
         function goPrev() {
             if (!state.trip) return;
             if (state.isMobile) {
-                if (state.currentMobilePage > 0) {
-                    state.currentMobilePage--;
-                } else {
-                    state.currentMobilePage = state.pages.length - 1; // С 1-й сразу на последнюю
-                }
+                if (state.currentMobilePage <= 0) return;
+                state.currentMobilePage--;
                 state.currentSpread = Math.floor(state.currentMobilePage / 2);
                 renderMobilePage('prev');
             } else {
-                if (state.currentSpread > 0) {
-                    state.currentSpread--;
-                } else {
-                    state.currentSpread = state.totalSpreads - 1; // С 1-го разворота сразу на последний
-                }
+                if (state.currentSpread <= 0) return;
+                state.currentSpread--;
                 state.currentMobilePage = Math.min(state.pages.length - 1, state.currentSpread * 2);
                 updateDesktopSheetsZIndex();
             }
@@ -4472,6 +4542,8 @@
             const sub = document.getElementById('readerSubtitle');
             const counter = document.getElementById('spreadCounter');
             const hint = document.getElementById('navHint');
+            const prevBtn = document.getElementById('prevPageBtn');
+            const nextBtn = document.getElementById('nextPageBtn');
             if (!state.trip) return;
 
             if (state.isMobile) {
@@ -4480,12 +4552,16 @@
                 if (sub) sub.textContent = `Страница ${cur} из ${tot}`;
                 if (counter) counter.textContent = `${cur} / ${tot}`;
                 if (hint) hint.textContent = 'Свайп или нажмите для оглавления';
+                if (prevBtn) prevBtn.disabled = state.currentMobilePage <= 0;
+                if (nextBtn) nextBtn.disabled = state.currentMobilePage >= state.pages.length - 1;
             } else {
                 const cur = state.currentSpread + 1;
                 const tot = state.totalSpreads;
                 if (sub) sub.textContent = `Разворот ${cur} из ${tot}`;
                 if (counter) counter.textContent = `Разворот ${cur} из ${tot}`;
                 if (hint) hint.textContent = 'Колёсико, ← / → или оглавление';
+                if (prevBtn) prevBtn.disabled = state.currentSpread <= 0;
+                if (nextBtn) nextBtn.disabled = state.currentSpread >= state.totalSpreads - 1;
             }
         }
 
